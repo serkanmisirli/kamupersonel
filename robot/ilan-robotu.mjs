@@ -5,6 +5,7 @@
 // Elle eklenen ilanlara ve şartları işlenmiş (islenmedi alanı olmayan) ilanlara dokunmaz.
 // Kullanım: node robot/ilan-robotu.mjs [girdi.json] [cikti.json]
 import fs from "node:fs";
+import dns from "node:dns/promises";
 
 const GIRDI = process.argv[2] || "www/veri.json";
 const CIKTI = process.argv[3] || GIRDI;
@@ -33,14 +34,30 @@ async function getir(url, secenek = {}) {
       if (r.status >= 500) throw new Error("sunucu hatası " + r.status);
       return r;
     } catch (e) {
-      if (deneme >= 3) throw new Error(url + " okunamadı: " + e.message);
+      if (deneme >= 3) {
+        const h = new Error(url + " okunamadı: " + e.message + " (" + (e.cause?.code || e.cause?.message || e.name) + ")");
+        h.ag = e.name !== "HTTPHatasi"; // bağlantı kurulamadı
+        throw h;
+      }
       await bekle(deneme * 5000);
     }
   }
 }
 
+// İlan servisi bazı ağlardan (ör. yurt dışındaki GitHub sunucuları) açılmayabilir. O zaman bu çalışmada
+// bir daha denenmez; servis "undefined" döner ve yeni ilanlar yalnızca RSS bilgisiyle eklenir.
+let servisYok = "";
 async function servis(yol, guid) {
-  const r = await getir(API + yol, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ilanGuid: guid }) });
+  if (servisYok) return undefined;
+  let r;
+  try {
+    r = await getir(API + yol, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ilanGuid: guid }) });
+  } catch (e) {
+    if (!e.ag) throw e;
+    const ip = await dns.lookup(new URL(API).hostname).then(a => a.address, x => x.code);
+    servisYok = e.message + ", adres: " + ip;
+    return undefined;
+  }
   await bekle(500);
   if (r.status === 204 || r.status === 404) return null; // ilan kaldırılmış
   if (!r.ok) throw new Error(yol + " cevabı " + r.status);
@@ -98,13 +115,25 @@ function tur(kategori, baslik) {
   return "Memur";
 }
 
+// Servis açılmazsa: RSS'teki kurum, başlık, tür ve linkle eksik ilan (servis açılınca tamamlanır)
+function rssIlan(s) {
+  const [kurumHam, ...kalan] = s.baslik.split(" - ");
+  const baslik = duzgun(kalan.join(" - ") || s.baslik), yayin = s.tarih ? new Date(s.tarih) : null;
+  return {
+    id: "kk-" + s.guid.slice(0, 8), kurum: duzgun(kurumHam), baslik, tur: tur(s.kategori, baslik), son: "", link: s.link, il: [],
+    ozet: "Kariyer Kapısı ilanı" + (yayin && !isNaN(yayin) ? ", " + trTarih(yayin.toLocaleDateString("sv-SE", { timeZone: "Europe/Istanbul" })) + " tarihinde yayınlandı" : "") +
+      ". Son başvuru tarihi ve kadrolar için resmi ilana bak.",
+    pozisyonlar: [], islenmedi: true, detayEksik: true, source_type: KAYNAK, guid: s.guid, kontrol: trTarih(bugun), kontrolGun: bugun,
+  };
+}
+
 function rssOku(xml) {
   return [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map(m => {
     const al = t => (m[1].match(new RegExp(`<${t}[^>]*>([\\s\\S]*?)</${t}>`)) || [])[1]?.trim() || "";
     const link = al("link").replace(/&amp;/g, "&");
     let guid = "";
     try { guid = new URL(link).searchParams.get("i") || ""; } catch { }
-    return { link, guid, kategori: al("category").replace(/&amp;/g, "&"), baslik: al("title").replace(/&amp;/g, "&") };
+    return { link, guid, kategori: al("category").replace(/&amp;/g, "&"), baslik: al("title").replace(/&amp;/g, "&"), tarih: al("pubDate") };
   }).filter(i => /^[0-9a-f-]{36}$/i.test(i.guid) && /^https:\/\/kariyerkapisi\.gov\.tr\//.test(i.link));
 }
 
@@ -179,7 +208,7 @@ async function main() {
 
   const robotun = i => i.source_type === KAYNAK;
   const eskiler = new Map(veri.ilanlar.filter(i => i.link).map(i => [i.link, i]));
-  const sayac = { yeni: 0, guncel: 0, cikan: 0, atlanan: hepsi.length - secilen.length };
+  const sayac = { yeni: 0, guncel: 0, cikan: 0, eksik: 0, atlanan: hepsi.length - secilen.length };
   const yeniRobot = [], gorulen = new Set();
   let istek = 0;
 
@@ -187,13 +216,18 @@ async function main() {
     gorulen.add(s.link);
     const eski = eskiler.get(s.link);
     if (eski && !robotun(eski)) continue; // elle eklenmiş ilan: dokunma
-    if (eski && (!eski.islenmedi || eski.kontrolGun === bugun)) { yeniRobot.push(eski); continue; } // işlenmiş ya da bugün bakılmış
+    if (eski && (!eski.islenmedi || (eski.kontrolGun === bugun && !eski.detayEksik))) { yeniRobot.push(eski); continue; } // işlenmiş ya da bugün bakılmış
     if (!eski && istek >= EN_FAZLA_YENI) continue; // kalanlar bir sonraki çalışmada
     istek++;
     const d = await servis("ilan/GetIlanPreviewPublic", s.guid);
+    if (d === undefined) { // servis açılmadı
+      if (eski) yeniRobot.push(eski); else { yeniRobot.push(rssIlan(s)); sayac.yeni++; sayac.eksik++; }
+      continue;
+    }
     if (!d || !d.bitTarih) { if (eski) sayac.cikan++; continue; }
-    const alt = await servis("altilan/GetAltIlanInfoByIlanIdPublic", s.guid) || [];
-    const ilan = ilanYap(s, d, alt);
+    const alt = await servis("altilan/GetAltIlanInfoByIlanIdPublic", s.guid);
+    if (alt === undefined) { if (eski) yeniRobot.push(eski); else { yeniRobot.push(rssIlan(s)); sayac.yeni++; sayac.eksik++; } continue; }
+    const ilan = ilanYap(s, d, alt || []);
     if (eski) { const { kontrol, kontrolGun, ...a } = eski, { kontrol: k2, kontrolGun: g2, ...b } = ilan; if (JSON.stringify(a) !== JSON.stringify(b)) sayac.guncel++; }
     else sayac.yeni++;
     yeniRobot.push(ilan);
@@ -201,20 +235,25 @@ async function main() {
 
   // RSS'ten düşen robot ilanları: süresi dolmuşsa 30 gün daha tut, dolmamışsa kaldırılmış mı bak
   for (const i of veri.ilanlar.filter(i => robotun(i) && !gorulen.has(i.link))) {
-    if (i.son < bugun) { if (gunEkle(i.son, SAKLA_GUN) >= bugun) yeniRobot.push(i); else sayac.cikan++; continue; }
-    if (!i.islenmedi || i.kontrolGun === bugun) { yeniRobot.push(i); continue; }
+    if (i.son && i.son < bugun) { if (gunEkle(i.son, SAKLA_GUN) >= bugun) yeniRobot.push(i); else sayac.cikan++; continue; }
+    if (!i.islenmedi || (i.kontrolGun === bugun && !i.detayEksik)) { yeniRobot.push(i); continue; }
     const d = await servis("ilan/GetIlanPreviewPublic", i.guid);
+    if (d === undefined) { if (i.detayEksik) sayac.cikan++; else yeniRobot.push(i); continue; } // eksik ilan RSS'ten düştüyse kapanmıştır
     if (d) yeniRobot.push({ ...i, kontrol: trTarih(bugun), kontrolGun: bugun }); else sayac.cikan++;
   }
   // İşlenmiş robot ilanları da süresi dolduktan 30 gün sonra çıkar
-  const kalan = yeniRobot.filter(i => !(i.son < bugun && gunEkle(i.son, SAKLA_GUN) < bugun));
+  const kalan = yeniRobot.filter(i => !(i.son && i.son < bugun && gunEkle(i.son, SAKLA_GUN) < bugun));
   sayac.cikan += yeniRobot.length - kalan.length;
-  kalan.sort((a, b) => a.son.localeCompare(b.son) || a.kurum.localeCompare(b.kurum, "tr"));
+  kalan.sort((a, b) => (a.son || "9").localeCompare(b.son || "9") || a.kurum.localeCompare(b.kurum, "tr"));
 
   const ilanlar = [...veri.ilanlar.filter(i => !robotun(i)), ...kalan];
   const degisti = JSON.stringify(ilanlar) !== JSON.stringify(veri.ilanlar);
   console.log(`RSS: ${hepsi.length} ilan, ${sayac.atlanan} tanesi KPSS dışı tür olduğu için alınmadı.`);
   console.log(`Sonuç: ${sayac.yeni} yeni, ${sayac.guncel} güncellenen, ${sayac.cikan} çıkarılan. Dosyada ${kalan.length} robot ilanı var.`);
+  if (servisYok) {
+    const eksikler = kalan.filter(i => i.detayEksik).length;
+    console.log(`::warning::İlan servisine ulaşılamadı (${servisYok}). ${eksikler} ilan son tarih ve kadro bilgisi olmadan duruyor; servis açılınca tamamlanır.`);
+  }
   if (degisti) {
     veri.ilanlar = ilanlar;
     veri.surum = String(Date.now());
