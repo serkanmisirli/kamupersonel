@@ -75,7 +75,7 @@ function liste(){
   }));
 }
 // Bu alanlar eslestirmede kullanilir; bos olanlar veri.json'a yazilmaz
-const METIN=["e","s","c"],SAYI=["boy","dy","yds"];
+const METIN=["pt","e","s","c"],SAYI=["yasMin","yasMax","boy","kgFark","kgAlt","dy","yds"];
 let duz=null; // duzenlenen ilan
 function formTemizle(){
   duz=null;$("f").reset();$("poz").replaceChildren();pozisyon();
@@ -91,11 +91,12 @@ function duzenle(x){
 }
 function pozisyon(q={}){
   const s=document.createElement("fieldset");
-  s.innerHTML='<input name="ad" placeholder="Pozisyon adı" required><select name="d"><option value="lise">Lise</option><option value="onlisans">Önlisans</option><option value="lisans">Lisans</option><option value="">Öğrenim şartı yok</option></select><input name="p" type="number" step="0.001" placeholder="En az KPSS (yoksa boş)"><input name="n" type="number" placeholder="Kişi sayısı"><input name="b" placeholder="Bölümler ; ile (boş = hepsi)"><input name="il" placeholder="Bu pozisyonun illeri (boş = ilanın illeri)">'
+  s.innerHTML='<input name="ad" placeholder="Pozisyon adı" required><select name="d"><option value="lise">Lise</option><option value="onlisans">Önlisans</option><option value="lisans">Lisans</option><option value="">Öğrenim şartı yok</option></select><select name="pt" aria-label="KPSS puan türü"><option value="">KPSS puan türü: öğrenime göre (lise P94, önlisans P93, lisans P3)</option>'+Array.from({length:48},(_,k)=>"<option>P"+(k+1)+"</option>").join("")+'<option>P93</option><option>P94</option><option>P121</option></select><input name="p" type="number" step="0.001" placeholder="En az KPSS (yoksa boş)"><input name="n" type="number" placeholder="Kişi sayısı"><input name="b" placeholder="Bölümler ; ile (boş = hepsi)"><input name="il" placeholder="Bu pozisyonun illeri (boş = ilanın illeri)">'
     +'<select name="e" aria-label="Ehliyet"><option value="">Ehliyet şartı yok</option><option>M</option><option>A1</option><option>A2</option><option>A</option><option>B1</option><option>B</option><option>BE</option><option>C1</option><option>C1E</option><option>C</option><option>CE</option><option>D1</option><option>D1E</option><option>D</option><option>DE</option><option>F</option><option>G</option></select>'
     +'<select name="s" aria-label="Belge"><option value="">Belge şartı yok</option><option>Silahlı güvenlik kimliği</option><option>Aşçılık diploması veya belgesi</option><option>Bilgisayar işletmenliği</option><option>İlk yardım</option><option>Forklift operatörlüğü</option><option>SRC1 belgesi</option><option>SRC2 belgesi</option><option>SRC3 belgesi</option><option>SRC4 belgesi</option><option>SRC5 belgesi</option><option>Psikoteknik belgesi</option></select>'
     +'<select name="c" aria-label="Cinsiyet"><option value="">Cinsiyet şartı yok</option><option value="K">Yalnız kadın</option><option value="E">Yalnız erkek</option></select>'
-    +'<input name="boy" type="number" min="0" placeholder="En az boy, cm (yoksa boş)"><input name="dy" type="number" min="0" placeholder="En az deneyim, yıl (yoksa boş)"><input name="yds" type="number" min="0" max="100" step="0.01" placeholder="En az YDS (yoksa boş)">'
+    +'<input name="yasMin" type="number" min="0" placeholder="Bu kadroda en az yaş (yoksa boş = 18)"><input name="yasMax" type="number" min="0" placeholder="Bu kadroda en fazla yaş (yoksa boş = ilanın yaşı)">'
+    +'<input name="boy" type="number" min="0" placeholder="En az boy, cm (yoksa boş)"><input name="kgFark" type="number" min="0" placeholder="Boy-kilo: kilo, boyun 100 fazlasından en fazla kaç kg fazla olabilir (yoksa boş)"><input name="kgAlt" type="number" min="0" placeholder="Boy-kilo: en fazla kaç kg eksik olabilir (boş = üsttekiyle aynı)"><input name="dy" type="number" min="0" placeholder="En az deneyim, yıl (yoksa boş)"><input name="yds" type="number" min="0" max="100" step="0.01" placeholder="En az YDS (yoksa boş)">'
     +'<label class="sec"><input name="ao" type="checkbox">Örgün öğrenciler başvuramaz</label>'
     +'<textarea name="ek" rows="2" placeholder="Ek not / şart metni (sadece yazı, eşleştirmede kullanılmaz)"></textarea><button type="button" name="cikar">Bu pozisyonu çıkar</button>';
   const g=n=>s.querySelector(`[name=${n}]`);

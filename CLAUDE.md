@@ -11,9 +11,10 @@
 - `araclar/ilan-ekle.html`: veri.json düzenleme formu (uygulamaya girmez)
 - `android/`: Capacitor 9 Android projesi (paket adı `com.kpssilanbul.app`). `www` değişince önce `npm run sync` çalıştır, sonra derle.
 - `android/app/src/main/java/com/kpssilanbul/app/TakvimPlugin.java`: "Takvime Ekle" için Android takvimini açan küçük eklenti
+- Üst çubuk: başlık `position:sticky` ve `env(safe-area-inset-top)` kadar iç boşlukla en üstte durur. Durum çubuğu simge rengi telefonun temasına göre Capacitor `SystemBars.setStyle` ile ayarlanır ("DARK" = açık renk simge, koyu tema için).
 - `index.html` içindeki `let VERI=` satırı, internet yokken ilk açılışta kullanılan yedek kopyadır. Robot bu satıra dokunmaz (yalnızca elle girilen içerik ve ÖSYM takvimi); elle yapılan büyük değişikliklerden sonra eşitlenmeli.
 - `robot/ilan-robotu.mjs`: ilan robotu (aşağıda). `.github/workflows/robot.yml` onu günde iki kez çalıştırır.
-- `www/kariyerkapisi.js`: Kariyer Kapısı cevabını ilan biçimine çeviren ortak kod. Hem robot hem Android uygulaması kullanır; biri değişirse ikisi de aynı sonucu üretir.
+- `www/kariyerkapisi.js`: Kariyer Kapısı cevabını ilan biçimine çeviren ortak kod. Hem robot hem Android uygulaması kullanır; biri değişirse ikisi de aynı sonucu üretir. İçinde `sartOku` da var: resmi şart metninden öğrenim, KPSS puan türü/taban/yıl, yaş ve doğum tarihi sınırı, cinsiyet, ehliyet, belge, deneyim, yabancı dil, boy şartlarını okur (aşağıda "Otomatik şart okuma").
 
 ## Yayın (GitHub Pages)
 - Depo: https://github.com/serkanmisirli/kamupersonel (public). Site: https://serkanmisirli.github.io/kamupersonel/
@@ -28,7 +29,7 @@
 - Kaynak: Kariyer Kapısı resmi RSS (`https://kariyerkapisi.gov.tr/RSS`) + herkese açık ilan servisi (`api.kariyerkapisi.gov.tr/api/ilan/GetIlanPreviewPublic` ve `altilan/GetAltIlanInfoByIlanIdPublic`, POST `{ilanGuid}`). Kurumlar personel alımlarını burada ilan etmek zorunda.
 - Günde iki kez (08.17 ve 17.17) çalışır; değişiklik varsa `www/veri.json`'u kaydeder ve "Siteyi yayinla" akışını başlatır. Elle: GitHub > Actions > Ilan robotu > Run workflow.
 - Alınmayan türler: akademik (öğretim üyesi/görevlisi, araştırma görevlisi), askeri, yurt dışı eğitim, belge başvurusu, görevde yükselme, yeterlik.
-- Robot ilanı: `source_type:"kariyerkapisi"`, `islenmedi:true`, kadro adı, il, kişi sayısı ve resmi şart metni (`ek`). Şartlar (öğrenim, puan, bölüm...) otomatik çıkarılmaz.
+- Robot ilanı: `source_type:"kariyerkapisi"`, `islenmedi:true`, kadro adı, il, kişi sayısı ve resmi şart metni (`ek`). Robot şart çıkarmaz ve dosyaya şart yazmaz; şartları uygulama açılışta `sartOku` ile okur (aşağıda).
 - Robot elle girilen ilanlara ve `islenmedi` alanı olmayan (şartları işlenmiş) ilanlara dokunmaz. İşlenmemiş ilanları günde bir kez yeniler, RSS'ten düşüp kurumca kaldırılanı siler, süresi dolanı 30 gün sonra çıkarır.
 - Bir ilanın şartlarını işlemek için: `araclar/ilan-ekle.html` > "Yayındaki veri.json'u getir" > Düzenle > şartları gir > "Şartlar henüz işlenmedi" işaretini kaldır > indir > GitHub'da `www` içine yükle. Her zaman yayındaki en yeni dosyayla başla; eski dosya yüklenirse robotun son eklediği ilanlar bir sonraki çalışmaya kadar kaybolur.
 - Kariyer Kapısı biçimi değişirse robot hata verir ve dosyaya dokunmaz; GitHub e-postayla haber verir.
@@ -72,7 +73,18 @@ gradlew.bat assembleDebug
 - Boş il listesi tüm Türkiye demektir; il adları büyük/küçük harf farkı gözetmeden eşleşir.
 - Ehliyette üst sınıf kapsadığı sınıfları da sayar; tablo Karayolları Trafik Yönetmeliği 85. maddeden (`EHL`; örn. D → M, B, B1, D1, F; CE+D → DE de). Profilde tüm yeni sınıflar var (M, A1, A2, A, B1, B, BE, C1, C1E, C, CE, D1, D1E, D, DE, F, G). Meslek lisesi alanı, ilandaki "Alan: Dal" yazımıyla eşleşir.
 - Belgede SRC1, SRC2'yi; SRC3, SRC4'ü kapsar (`BELGE`). Kadronun `s` değeri profildeki belge adıyla birebir aynı yazılmalı (örn. "SRC2 belgesi", "Psikoteknik belgesi").
-- Şartları işlenmemiş ilan (`islenmedi:true` ya da hiç kadrosu yok) hiçbir adaya "uygun" sayılmaz. Aday seçiliyken adayın il/tür/kurum tercihine uyuyorsa "Şartları kontrol et" notuyla, uyan ilanlardan sonra listelenir.
+- KPSS puan türü: kadroda `pt` (örn. "P48") varsa o tür, yoksa öğrenime göre ana tür (lise P94, önlisans P93, lisans P3). Lisans adayı ana puanı (`p`, `ky`) dışında alan/ÖABT puanlarını `pu: [{t:"P48", p:82, y:"2026"}]` listesine ekleyebilir ("Puanlarım"). Kadronun istediği tür profilde yoksa uygun sayılmaz.
+- Kadroya özel yaş: `yasMin`, `yasMax` (yoksa 18 ve ilanın `yasMax`'ı). Boy-kilo: `kgFark` (kilo, boy-100'den en fazla bu kadar fazla), `kgAlt` (en fazla bu kadar eksik; boşsa `kgFark`). Alanlar yoksa kilo bakılmaz.
+- Şartları işlenmemiş ilan (`islenmedi:true`) kesin "uyan" sayılmaz; otomatik okumaya göre "uygun görünüyor", "kontrol et" ya da "uymuyor" olur (aşağıda). Okunacak metin yoksa (kadro yok, detay eksik) "Şartlar henüz işlenmedi" notuyla, tercihlere uyuyorsa listelenir.
+
+## Otomatik şart okuma
+- `sartOku(kadro, genelMetin)` her açılışta, telefonda hesaplanır; sonuç dosyaya yazılmaz. Okuyucu iyileşince eski ilanlar da yeni kurala göre okunur.
+- Kural: yalnızca açıkça okunan ve açıkça tutmayan şart adayı eler (farklı öğrenim, düşük puan, yanlış KPSS yılı, yaş/doğum tarihi dışı, tek cinsiyet, profildeki ehliyetlerin hiçbiri kapsamıyor...). Emin olunamayan her şey "kontrol et" olur ve listede kalır. Hiçbir zaman "uygun" demek için tahmin yapılmaz.
+- "Uygun görünüyor" yalnızca öğrenim okunmuş ve okunan tüm şartlar tutuyorsa. Deneyim, yabancı dil, ek belge, ehliyetin alınma tarihi, bölüm listesi gibi karşılaştırılamayan şartlar "kontrol et" yapar.
+- Yaşta referans tarihi önemli: son başvuru, ilk başvuru, sınav yılının 1 Ocak'ı gibi farklı tarihler okunur; doğum tarihi yazılmışsa o kullanılır. "Asker", "ilave", "KPSS ile başvuracaklar için" gibi koşullu cümlelerde yaş ve puan kesin kabul edilmez.
+- "D veya DE sınıfı" gibi seçenekli ehliyet: listedekilerden birini kapsayan ehliyet yeter.
+- PDF'ten gelen metinde satır sonunda bölünen cümleler birleştirilir.
+- Okuyucu değişince önce canlı veri.json'daki tüm kadrolarla dene; örnek adaylarla "uymuyor" çıkan her gerekçeyi resmi metinle karşılaştır (yanlış eleme, yanlış "uygun"dan daha kötüdür).
 
 ## Bildirim kuralları
 - Firebase yok: WorkManager ile günde bir kez veri.json kontrolü, yerel bildirim.

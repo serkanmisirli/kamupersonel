@@ -343,7 +343,8 @@
      "ao": 1,
      "c": "K",
      "boy": 163,
-     "s": "Silahlı güvenlik kimliği"
+     "s": "Silahlı güvenlik kimliği",
+     "kgFark": 15
     },
     {
      "ad": "Güvenlik II. Grup",
@@ -356,7 +357,8 @@
      "ao": 1,
      "c": "E",
      "boy": 175,
-     "s": "Silahlı güvenlik kimliği"
+     "s": "Silahlı güvenlik kimliği",
+     "kgFark": 15
     },
     {
      "ad": "Güvenlik III. Grup",
@@ -369,7 +371,8 @@
      "ao": 1,
      "c": "K",
      "boy": 163,
-     "s": "Silahlı güvenlik kimliği"
+     "s": "Silahlı güvenlik kimliği",
+     "kgFark": 15
     },
     {
      "ad": "Güvenlik IV. Grup",
@@ -382,7 +385,8 @@
      "ao": 1,
      "c": "E",
      "boy": 175,
-     "s": "Silahlı güvenlik kimliği"
+     "s": "Silahlı güvenlik kimliği",
+     "kgFark": 15
     },
     {
      "ad": "Şoför",
