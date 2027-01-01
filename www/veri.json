@@ -1,0 +1,829 @@
+{
+ "reklamlar": [],
+ "ilanlar": [
+  {
+   "id": "sgb-2026",
+   "kurum": "Siber Güvenlik Başkanlığı",
+   "tur": "Sözleşmeli",
+   "son": "2026-12-25",
+   "yasMax": 34,
+   "kpssYil": [
+    2026
+   ],
+   "link": "https://kariyerkapisi.gov.tr/isealim",
+   "not": "2026 KPSS. Yalnız bir pozisyona başvurulur. Teknisyen, güvenlik ve destek pozisyonlarında aktif örgün öğrenci olunmamalı.",
+   "pozisyonlar": [
+    {
+     "ad": "Avukat",
+     "d": "lisans",
+     "p": 70,
+     "n": 4,
+     "b": [
+      "Hukuk"
+     ],
+     "ek": "avukatlık ruhsatı",
+     "e": ""
+    },
+    {
+     "ad": "Mühendis (Elektrik)",
+     "d": "lisans",
+     "p": 70,
+     "n": 1,
+     "b": [
+      "Elektrik Mühendisliği",
+      "Elektrik ve Elektronik Mühendisliği",
+      "Elektrik-Elektronik Mühendisliği"
+     ],
+     "ek": "",
+     "e": ""
+    },
+    {
+     "ad": "Mühendis (Makine)",
+     "d": "lisans",
+     "p": 70,
+     "n": 1,
+     "b": [
+      "Makine Mühendisliği",
+      "Makine ve İmalat Mühendisliği",
+      "Makine ve Malzeme Mühendisliği"
+     ],
+     "ek": "",
+     "e": ""
+    },
+    {
+     "ad": "Diyetisyen",
+     "d": "lisans",
+     "p": 70,
+     "n": 1,
+     "b": [
+      "Beslenme ve Diyetetik"
+     ],
+     "ek": "",
+     "e": ""
+    },
+    {
+     "ad": "Büro (Muhasebe)",
+     "d": "lisans",
+     "p": 70,
+     "n": 7,
+     "b": [
+      "İşletme",
+      "İktisat",
+      "Maliye",
+      "Maliye-Muhasebe"
+     ],
+     "ek": "",
+     "e": ""
+    },
+    {
+     "ad": "Büro (Arşiv)",
+     "d": "lisans",
+     "p": 70,
+     "n": 8,
+     "b": [
+      "Bilgi ve Belge Yönetimi",
+      "Dokümantasyon ve Enformasyon",
+      "Arşivcilik",
+      "Kütüphanecilik"
+     ],
+     "ek": "",
+     "e": ""
+    },
+    {
+     "ad": "Büro (İnsan Kaynakları)",
+     "d": "onlisans",
+     "p": 70,
+     "n": 4,
+     "b": [
+      "İnsan Kaynakları",
+      "Personel Yönetimi",
+      "İnsan Kaynakları Yönetimi"
+     ],
+     "ek": "",
+     "e": ""
+    },
+    {
+     "ad": "Büro (Büro)",
+     "d": "onlisans",
+     "p": 70,
+     "n": 7,
+     "b": [
+      "Büro Yönetimi",
+      "Büro Yönetimi ve Sekreterlik",
+      "Büro Yönetimi ve Yönetici Asistanlığı",
+      "Sekreterlik",
+      "Ofis Teknolojileri ve Yönetimi",
+      "Büro Hizmetleri ve Yönetici Asistanlığı",
+      "Büro Hizmetleri ve Sekreterlik"
+     ],
+     "ek": "",
+     "e": ""
+    },
+    {
+     "ad": "Büro (Muhasebe, önlisans)",
+     "d": "onlisans",
+     "p": 70,
+     "n": 10,
+     "b": [
+      "Muhasebe",
+      "Bilgisayar Destekli Muhasebe",
+      "Bilgisayarlı Muhasebe ve Vergi Uygulamaları",
+      "Muhasebe ve Vergi Uygulamaları",
+      "İşletme-Muhasebe"
+     ],
+     "ek": "",
+     "e": ""
+    },
+    {
+     "ad": "Büro (Halkla İlişkiler)",
+     "d": "onlisans",
+     "p": 70,
+     "n": 3,
+     "b": [
+      "Halkla İlişkiler",
+      "Halkla İlişkiler ve Reklamcılık",
+      "Halkla İlişkiler ve Tanıtım",
+      "İletişim ve Halkla İlişkiler"
+     ],
+     "ek": "",
+     "e": ""
+    },
+    {
+     "ad": "Büro (Çağrı Merkezi)",
+     "d": "onlisans",
+     "p": 70,
+     "n": 3,
+     "b": [
+      "Çağrı Merkezi Hizmetleri"
+     ],
+     "ek": "",
+     "e": ""
+    },
+    {
+     "ad": "Büro (Depo)",
+     "d": "onlisans",
+     "p": 70,
+     "n": 1,
+     "b": [
+      "Lojistik Yönetimi"
+     ],
+     "ek": "",
+     "e": ""
+    },
+    {
+     "ad": "Teknisyen (İklimlendirme)",
+     "d": "lise",
+     "p": 60,
+     "n": 3,
+     "b": [
+      "Tesisat: diğer dallar",
+      "Tesisat: Yapı Tesisat Sistemleri",
+      "Tesisat: Isıtma ve Sıhhi Tesisat"
+     ],
+     "ek": "",
+     "e": "",
+     "ao": 1
+    },
+    {
+     "ad": "Teknisyen (Sıhhi Tesisat)",
+     "d": "lise",
+     "p": 60,
+     "n": 1,
+     "b": [
+      "Tesisat: Yapı Tesisat Sistemleri",
+      "Tesisat: Isıtma ve Sıhhi Tesisat"
+     ],
+     "ek": "",
+     "e": "",
+     "ao": 1
+    },
+    {
+     "ad": "Teknisyen (Marangoz)",
+     "d": "lise",
+     "p": 60,
+     "n": 2,
+     "b": [
+      "Ahşap Teknolojisi"
+     ],
+     "ek": "",
+     "e": "",
+     "ao": 1
+    },
+    {
+     "ad": "Teknisyen (Kaynak)",
+     "d": "lise",
+     "p": 60,
+     "n": 2,
+     "b": [
+      "Metal: Kaynakçılık",
+      "Metal: Metal Doğrama",
+      "Metal: Metal Levha İşlemeciliği",
+      "Metal: Sac İşleri"
+     ],
+     "ek": "",
+     "e": "",
+     "ao": 1
+    },
+    {
+     "ad": "Teknisyen (Görüntü ve Ses)",
+     "d": "lise",
+     "p": 60,
+     "n": 2,
+     "b": [
+      "Elektrik-Elektronik: Otomasyon Sistemleri",
+      "Elektrik-Elektronik: Görüntü ve Ses Sistemleri",
+      "Elektrik-Elektronik: Haberleşme Sistemleri",
+      "Elektrik-Elektronik: Elektronik ve Haberleşme",
+      "Elektrik-Elektronik: Güvenlik Sistemleri"
+     ],
+     "ek": "",
+     "e": "",
+     "ao": 1
+    },
+    {
+     "ad": "Teknisyen (Kuvvetli Akım)",
+     "d": "lise",
+     "p": 60,
+     "n": 1,
+     "b": [
+      "Elektrik-Elektronik: Yüksek Gerilim Sistemleri",
+      "Elektrik-Elektronik: Elektrik Tesisatları ve Dağıtımı",
+      "Elektrik-Elektronik: Elektrik Tesisatları ve Pano Montörlüğü"
+     ],
+     "ek": "",
+     "e": "",
+     "ao": 1
+    },
+    {
+     "ad": "Teknisyen (Elektrik)",
+     "d": "lise",
+     "p": 60,
+     "n": 3,
+     "b": [
+      "Elektrik-Elektronik: Büro Makinaları Teknik Servisi",
+      "Elektrik-Elektronik: Elektrikli Cihazlar Teknik Servisi",
+      "Elektrik-Elektronik: Elektrikli Ev Aletleri Teknik Servisi",
+      "Elektrik-Elektronik: Endüstriyel Bakım Onarım"
+     ],
+     "ek": "",
+     "e": "",
+     "il": [
+      "Ankara",
+      "İstanbul"
+     ],
+     "ao": 1
+    },
+    {
+     "ad": "Teknisyen (Sıva-Boya)",
+     "d": "lise",
+     "p": 60,
+     "n": 2,
+     "b": [
+      "İnşaat: Yapı Duvarcılığı",
+      "İnşaat: Yapı Dekorasyonculuğu",
+      "İnşaat: Yapı Yüzey Kaplama ve Yalıtım",
+      "İnşaat: Yapı Yüzey Kaplama"
+     ],
+     "ek": "",
+     "e": "",
+     "ao": 1
+    },
+    {
+     "ad": "Teknisyen (Fayansçı)",
+     "d": "lise",
+     "p": 60,
+     "n": 2,
+     "b": [
+      "İnşaat: Beton, Çimento ve Zemin Teknolojisi",
+      "İnşaat: Yapı Yüzey Kaplamacılığı",
+      "İnşaat: Yapı Yüzey Kaplama ve Yalıtım"
+     ],
+     "ek": "",
+     "e": "",
+     "ao": 1
+    },
+    {
+     "ad": "Teknisyen (Doğrama ve Montaj)",
+     "d": "lise",
+     "p": 60,
+     "n": 2,
+     "b": [
+      "İnşaat: Yapı İç Mekan Dekorasyonu",
+      "İnşaat: Cephe Sistemleri ve PVC Doğrama",
+      "İnşaat: PVC Doğrama İmalat ve Montajcılığı"
+     ],
+     "ek": "",
+     "e": "",
+     "ao": 1
+    },
+    {
+     "ad": "Teknisyen (Bilgisayar)",
+     "d": "lise",
+     "p": 60,
+     "n": 3,
+     "b": [
+      "Bilişim Teknolojileri"
+     ],
+     "ek": "",
+     "e": "",
+     "il": [
+      "Ankara",
+      "İstanbul"
+     ],
+     "ao": 1
+    },
+    {
+     "ad": "Güvenlik I. Grup",
+     "d": "onlisans",
+     "p": 60,
+     "n": 2,
+     "b": [],
+     "ek": "kadın adaylar, en az 163 cm, boy-kilo şartı, silahlı özel güvenlik kimliği, sağlık raporu",
+     "e": "",
+     "ao": 1,
+     "c": "K",
+     "boy": 163,
+     "s": "Silahlı güvenlik kimliği"
+    },
+    {
+     "ad": "Güvenlik II. Grup",
+     "d": "onlisans",
+     "p": 60,
+     "n": 15,
+     "b": [],
+     "ek": "erkek adaylar, en az 175 cm, boy-kilo şartı, silahlı özel güvenlik kimliği, sağlık raporu",
+     "e": "",
+     "ao": 1,
+     "c": "E",
+     "boy": 175,
+     "s": "Silahlı güvenlik kimliği"
+    },
+    {
+     "ad": "Güvenlik III. Grup",
+     "d": "lise",
+     "p": 60,
+     "n": 4,
+     "b": [],
+     "ek": "kadın adaylar, en az 163 cm, boy-kilo şartı, silahlı özel güvenlik kimliği, sağlık raporu",
+     "e": "",
+     "ao": 1,
+     "c": "K",
+     "boy": 163,
+     "s": "Silahlı güvenlik kimliği"
+    },
+    {
+     "ad": "Güvenlik IV. Grup",
+     "d": "lise",
+     "p": 60,
+     "n": 39,
+     "b": [],
+     "ek": "erkek adaylar, en az 175 cm, boy-kilo şartı, silahlı özel güvenlik kimliği, sağlık raporu",
+     "e": "",
+     "ao": 1,
+     "c": "E",
+     "boy": 175,
+     "s": "Silahlı güvenlik kimliği"
+    },
+    {
+     "ad": "Şoför",
+     "d": "lise",
+     "p": 60,
+     "n": 20,
+     "b": [],
+     "ek": "en az B ehliyet; atanırsa sağlık ve psikoteknik raporu",
+     "e": "B",
+     "ao": 1
+    },
+    {
+     "ad": "Temizlik",
+     "d": "lise",
+     "p": 60,
+     "n": 98,
+     "b": [],
+     "ek": "atanırsa sağlık raporu, vardiyalı çalışma",
+     "e": "",
+     "il": [
+      "Ankara",
+      "İstanbul"
+     ],
+     "ao": 1
+    },
+    {
+     "ad": "Aşçı",
+     "d": "lise",
+     "p": 60,
+     "n": 4,
+     "b": [],
+     "ek": "aşçılık diploması veya belgesi, en az 2 yıl deneyim",
+     "e": "",
+     "ao": 1,
+     "s": "Aşçılık diploması veya belgesi",
+     "dy": 2
+    }
+   ],
+   "il": [
+    "Ankara"
+   ],
+   "kontrol": "29.12.2026",
+   "ozet": "Ankara merkez ve İstanbul İl Temsilciliği için 255 sözleşmeli (4/B) personel. KPSS sırasına göre kontenjanın 3 katı aday sınava çağrılacak.",
+   "detay": [
+    [
+     "Genel şartlar",
+     [
+      "T.C. vatandaşı olmak ve 657 sayılı Kanun’un 48. maddesindeki şartları taşımak",
+      "18 yaşını tamamlamış, 35 yaşını doldurmamış olmak",
+      "Emekli veya malullük aylığı almamak (dul ve yetim aylığı hariç)",
+      "Kamu görevinden çıkarılmamış olmak",
+      "Sağlık engeli olmamak, 24 saat vardiyalı çalışabilmek",
+      "Güvenlik soruşturmasından engel çıkmaması",
+      "Daha önce 4/B’li çalışanlar için ek şartlar var; resmi metne bak"
+     ]
+    ],
+    [
+     "Başvuru",
+     [
+      "14-25 Aralık 2026, e-Devlet veya Kariyer Kapısı",
+      "Posta veya elden başvuru yok",
+      "Yalnızca bir pozisyon seçilebiliyor"
+     ]
+    ],
+    [
+     "İstenen belgeler",
+     [
+      "Mezuniyet belgesi (sisteme otomatik gelmezse), yurt dışı mezunlarına denklik",
+      "Güvenlik: silahlı özel güvenlik kimliği ve sağlık kurulu raporu (özel hastane raporu geçersiz)",
+      "Şoför: en az B ehliyet",
+      "Aşçı: aşçılık diploması veya belgesi ve 2 yıl deneyim belgesi",
+      "4/B’den ayrılanlar: bir yıllık beklemenin dolduğunu gösteren hizmet belgesi"
+     ]
+    ],
+    [
+     "Sınav ve yerleştirme",
+     [
+      "Sözlü sınav Ankara’da; güvenlik, şoför ve aşçıya ayrıca uygulamalı",
+      "Başarı için en az 70 puan",
+      "Kontenjan kadar asıl, bir o kadar yedek",
+      "İtiraz: 3 iş günü içinde ıslak imzalı dilekçe"
+     ]
+    ]
+   ]
+  }
+ ],
+ "haberler": [
+  {
+   "id": "sgb",
+   "baslik": "Siber Güvenlik Başkanlığı 255 sözleşmeli personel alacak",
+   "ozet": "Başvurular 25 Aralık'ta kapandı.",
+   "detay": "Alımın 98'i temizlik, 60'ı koruma ve güvenlik, 23'ü teknisyen kadrosu. Avukat, mühendis, diyetisyen, büro personeli, şoför ve aşçı da alınacak.\nBaşvurular 14-25 Aralık 2026 arasında Kariyer Kapısı üzerinden yapıldı ve kapandı.\nKPSS puan sırasına göre kontenjanın 3 katı aday sınava çağrılacak. Sınavlar Ankara'da, başarı için en az 70 puan gerekiyor.",
+   "link": "https://kariyerkapisi.gov.tr/isealim",
+   "ilan": "sgb-2026"
+  }
+ ],
+ "osym_takvimi": [
+  {
+   "ad": "e-YDS 2027/1 İngilizce",
+   "sinav_tarihi": "2027-01-16",
+   "basvuru_baslangic": "2027-01-04",
+   "basvuru_bitis": "2027-01-07",
+   "gec_basvuru": "",
+   "kaynak": "https://dokuman.osym.gov.tr/web/2026/10/osym-2027-yili-sinav-takvimi-7d09wi-28090734.pdf"
+  },
+  {
+   "ad": "e-YDS 2027/2 İngilizce",
+   "sinav_tarihi": "2027-02-06",
+   "basvuru_baslangic": "2027-01-20",
+   "basvuru_bitis": "2027-01-28",
+   "gec_basvuru": "",
+   "kaynak": "https://dokuman.osym.gov.tr/web/2026/10/osym-2027-yili-sinav-takvimi-7d09wi-28090734.pdf"
+  },
+  {
+   "ad": "MEB-EKYS (okul yöneticiliği)",
+   "sinav_tarihi": "2027-02-21",
+   "basvuru_baslangic": "2027-01-06",
+   "basvuru_bitis": "2027-01-13",
+   "gec_basvuru": "2027-01-20",
+   "kaynak": "https://dokuman.osym.gov.tr/web/2026/10/osym-2027-yili-sinav-takvimi-7d09wi-28090734.pdf"
+  },
+  {
+   "ad": "Gelir Uzman Yardımcılığı (ön başvuru 13-20 Ocak)",
+   "sinav_tarihi": "2027-02-27",
+   "basvuru_baslangic": "2027-01-29",
+   "basvuru_bitis": "2027-02-03",
+   "gec_basvuru": "2027-02-08",
+   "kaynak": "https://dokuman.osym.gov.tr/web/2026/10/osym-2027-yili-sinav-takvimi-7d09wi-28090734.pdf"
+  },
+  {
+   "ad": "YÖKDİL/1",
+   "sinav_tarihi": "2027-02-28",
+   "basvuru_baslangic": "2027-01-12",
+   "basvuru_bitis": "2027-01-20",
+   "gec_basvuru": "2027-01-28",
+   "kaynak": "https://dokuman.osym.gov.tr/web/2026/10/osym-2027-yili-sinav-takvimi-7d09wi-28090734.pdf"
+  },
+  {
+   "ad": "MSÜ",
+   "sinav_tarihi": "2027-03-20",
+   "basvuru_baslangic": "2027-01-13",
+   "basvuru_bitis": "2027-02-10",
+   "gec_basvuru": "2027-02-16",
+   "kaynak": "https://dokuman.osym.gov.tr/web/2026/10/osym-2027-yili-sinav-takvimi-7d09wi-28090734.pdf"
+  },
+  {
+   "ad": "TUS 1. Dönem",
+   "sinav_tarihi": "2027-03-27",
+   "basvuru_baslangic": "2027-02-02",
+   "basvuru_bitis": "2027-02-10",
+   "gec_basvuru": "2027-02-17",
+   "kaynak": "https://dokuman.osym.gov.tr/web/2026/10/osym-2027-yili-sinav-takvimi-7d09wi-28090734.pdf"
+  },
+  {
+   "ad": "YDS/1",
+   "sinav_tarihi": "2027-03-28",
+   "basvuru_baslangic": "2027-02-03",
+   "basvuru_bitis": "2027-02-11",
+   "gec_basvuru": "2027-02-18",
+   "kaynak": "https://dokuman.osym.gov.tr/web/2026/10/osym-2027-yili-sinav-takvimi-7d09wi-28090734.pdf"
+  },
+  {
+   "ad": "DİB-MBSTS (Diyanet)",
+   "sinav_tarihi": "2027-04-04",
+   "basvuru_baslangic": "2027-02-09",
+   "basvuru_bitis": "2027-02-17",
+   "gec_basvuru": "2027-02-25",
+   "kaynak": "https://dokuman.osym.gov.tr/web/2026/10/osym-2027-yili-sinav-takvimi-7d09wi-28090734.pdf"
+  },
+  {
+   "ad": "e-YDS 2027/3 İspanyolca, İtalyanca",
+   "sinav_tarihi": "2027-04-17",
+   "basvuru_baslangic": "2027-02-04",
+   "basvuru_bitis": "2027-04-08",
+   "gec_basvuru": "",
+   "kaynak": "https://dokuman.osym.gov.tr/web/2026/10/osym-2027-yili-sinav-takvimi-7d09wi-28090734.pdf"
+  },
+  {
+   "ad": "ALES/1",
+   "sinav_tarihi": "2027-04-18",
+   "basvuru_baslangic": "2027-02-24",
+   "basvuru_bitis": "2027-03-04",
+   "gec_basvuru": "2027-03-17",
+   "kaynak": "https://dokuman.osym.gov.tr/web/2026/10/osym-2027-yili-sinav-takvimi-7d09wi-28090734.pdf"
+  },
+  {
+   "ad": "e-YDS 2027/4 İngilizce",
+   "sinav_tarihi": "2027-04-24",
+   "basvuru_baslangic": "2027-04-07",
+   "basvuru_bitis": "2027-04-14",
+   "gec_basvuru": "",
+   "kaynak": "https://dokuman.osym.gov.tr/web/2026/10/osym-2027-yili-sinav-takvimi-7d09wi-28090734.pdf"
+  },
+  {
+   "ad": "Hukuk Mesleklerine Giriş (HMGS/1)",
+   "sinav_tarihi": "2027-04-25",
+   "basvuru_baslangic": "2027-03-05",
+   "basvuru_bitis": "2027-03-17",
+   "gec_basvuru": "2027-03-24",
+   "kaynak": "https://dokuman.osym.gov.tr/web/2026/10/osym-2027-yili-sinav-takvimi-7d09wi-28090734.pdf"
+  },
+  {
+   "ad": "Tıpta Yan Dal (YDUS)",
+   "sinav_tarihi": "2027-05-02",
+   "basvuru_baslangic": "2027-03-17",
+   "basvuru_bitis": "2027-03-25",
+   "gec_basvuru": "2027-04-01",
+   "kaynak": "https://dokuman.osym.gov.tr/web/2026/10/osym-2027-yili-sinav-takvimi-7d09wi-28090734.pdf"
+  },
+  {
+   "ad": "e-YDS 2027/5 Farsça, Yunanca, Bulgarca",
+   "sinav_tarihi": "2027-05-02",
+   "basvuru_baslangic": "2027-02-04",
+   "basvuru_bitis": "2027-04-21",
+   "gec_basvuru": "",
+   "kaynak": "https://dokuman.osym.gov.tr/web/2026/10/osym-2027-yili-sinav-takvimi-7d09wi-28090734.pdf"
+  },
+  {
+   "ad": "MEB-AGS (öğretmenlik)",
+   "sinav_tarihi": "2027-05-08",
+   "basvuru_baslangic": "2027-03-19",
+   "basvuru_bitis": "2027-03-29",
+   "gec_basvuru": "2027-04-06",
+   "kaynak": "https://dokuman.osym.gov.tr/web/2026/10/osym-2027-yili-sinav-takvimi-7d09wi-28090734.pdf"
+  },
+  {
+   "ad": "MEB-AGS Alan Bilgisi (ÖABT)",
+   "sinav_tarihi": "2027-05-09",
+   "basvuru_baslangic": "2027-03-19",
+   "basvuru_bitis": "2027-03-29",
+   "gec_basvuru": "2027-04-06",
+   "kaynak": "https://dokuman.osym.gov.tr/web/2026/10/osym-2027-yili-sinav-takvimi-7d09wi-28090734.pdf"
+  },
+  {
+   "ad": "e-YÖKDİL Sosyal",
+   "sinav_tarihi": "2027-05-29",
+   "basvuru_baslangic": "2027-05-04",
+   "basvuru_bitis": "2027-05-12",
+   "gec_basvuru": "",
+   "kaynak": "https://dokuman.osym.gov.tr/web/2026/10/osym-2027-yili-sinav-takvimi-7d09wi-28090734.pdf"
+  },
+  {
+   "ad": "e-YÖKDİL Sağlık",
+   "sinav_tarihi": "2027-05-30",
+   "basvuru_baslangic": "2027-05-04",
+   "basvuru_bitis": "2027-05-12",
+   "gec_basvuru": "",
+   "kaynak": "https://dokuman.osym.gov.tr/web/2026/10/osym-2027-yili-sinav-takvimi-7d09wi-28090734.pdf"
+  },
+  {
+   "ad": "e-YÖKDİL Fen",
+   "sinav_tarihi": "2027-06-05",
+   "basvuru_baslangic": "2027-05-04",
+   "basvuru_bitis": "2027-05-27",
+   "gec_basvuru": "",
+   "kaynak": "https://dokuman.osym.gov.tr/web/2026/10/osym-2027-yili-sinav-takvimi-7d09wi-28090734.pdf"
+  },
+  {
+   "ad": "YKS TYT",
+   "sinav_tarihi": "2027-06-19",
+   "basvuru_baslangic": "2027-02-04",
+   "basvuru_bitis": "2027-03-02",
+   "gec_basvuru": "2027-03-16",
+   "kaynak": "https://dokuman.osym.gov.tr/web/2026/10/osym-2027-yili-sinav-takvimi-7d09wi-28090734.pdf"
+  },
+  {
+   "ad": "YKS AYT ve YDT",
+   "sinav_tarihi": "2027-06-20",
+   "basvuru_baslangic": "2027-02-04",
+   "basvuru_bitis": "2027-03-02",
+   "gec_basvuru": "2027-03-16",
+   "kaynak": "https://dokuman.osym.gov.tr/web/2026/10/osym-2027-yili-sinav-takvimi-7d09wi-28090734.pdf"
+  },
+  {
+   "ad": "e-YDS 2027/6 İngilizce",
+   "sinav_tarihi": "2027-06-26",
+   "basvuru_baslangic": "2027-06-09",
+   "basvuru_bitis": "2027-06-17",
+   "gec_basvuru": "",
+   "kaynak": "https://dokuman.osym.gov.tr/web/2026/10/osym-2027-yili-sinav-takvimi-7d09wi-28090734.pdf"
+  },
+  {
+   "ad": "e-YDS 2027/7 Arapça, Rusça",
+   "sinav_tarihi": "2027-07-03",
+   "basvuru_baslangic": "2027-06-15",
+   "basvuru_bitis": "2027-06-24",
+   "gec_basvuru": "",
+   "kaynak": "https://dokuman.osym.gov.tr/web/2026/10/osym-2027-yili-sinav-takvimi-7d09wi-28090734.pdf"
+  },
+  {
+   "ad": "e-YDS 2027/8 Almanca, Fransızca",
+   "sinav_tarihi": "2027-07-04",
+   "basvuru_baslangic": "2027-06-15",
+   "basvuru_bitis": "2027-06-24",
+   "gec_basvuru": "",
+   "kaynak": "https://dokuman.osym.gov.tr/web/2026/10/osym-2027-yili-sinav-takvimi-7d09wi-28090734.pdf"
+  },
+  {
+   "ad": "ALES/2",
+   "sinav_tarihi": "2027-07-11",
+   "basvuru_baslangic": "2027-05-25",
+   "basvuru_bitis": "2027-06-02",
+   "gec_basvuru": "2027-06-09",
+   "kaynak": "https://dokuman.osym.gov.tr/web/2026/10/osym-2027-yili-sinav-takvimi-7d09wi-28090734.pdf"
+  },
+  {
+   "ad": "DGS (dikey geçiş)",
+   "sinav_tarihi": "2027-07-18",
+   "basvuru_baslangic": "2027-05-26",
+   "basvuru_bitis": "2027-06-03",
+   "gec_basvuru": "2027-06-15",
+   "kaynak": "https://dokuman.osym.gov.tr/web/2026/10/osym-2027-yili-sinav-takvimi-7d09wi-28090734.pdf"
+  },
+  {
+   "ad": "ÖZYES (spor özel yetenek)",
+   "sinav_tarihi": "2027-07-21",
+   "basvuru_baslangic": "2027-06-01",
+   "basvuru_bitis": "2027-06-10",
+   "gec_basvuru": "2027-06-17",
+   "kaynak": "https://dokuman.osym.gov.tr/web/2026/10/osym-2027-yili-sinav-takvimi-7d09wi-28090734.pdf"
+  },
+  {
+   "ad": "YÖKDİL/2",
+   "sinav_tarihi": "2027-07-25",
+   "basvuru_baslangic": "2027-06-08",
+   "basvuru_bitis": "2027-06-16",
+   "gec_basvuru": "2027-06-23",
+   "kaynak": "https://dokuman.osym.gov.tr/web/2026/10/osym-2027-yili-sinav-takvimi-7d09wi-28090734.pdf"
+  },
+  {
+   "ad": "e-YDS 2027/9 İngilizce",
+   "sinav_tarihi": "2027-08-21",
+   "basvuru_baslangic": "2027-08-04",
+   "basvuru_bitis": "2027-08-12",
+   "gec_basvuru": "",
+   "kaynak": "https://dokuman.osym.gov.tr/web/2026/10/osym-2027-yili-sinav-takvimi-7d09wi-28090734.pdf"
+  },
+  {
+   "ad": "TUS 2. Dönem",
+   "sinav_tarihi": "2027-08-22",
+   "basvuru_baslangic": "2027-07-05",
+   "basvuru_bitis": "2027-07-13",
+   "gec_basvuru": "2027-07-22",
+   "kaynak": "https://dokuman.osym.gov.tr/web/2026/10/osym-2027-yili-sinav-takvimi-7d09wi-28090734.pdf"
+  },
+  {
+   "ad": "KPSS A Grubu (Genel Yetenek-Genel Kültür)",
+   "sinav_tarihi": "2027-09-12",
+   "basvuru_baslangic": "2027-07-08",
+   "basvuru_bitis": "2027-07-19",
+   "gec_basvuru": "2027-07-28",
+   "kaynak": "https://dokuman.osym.gov.tr/web/2026/10/osym-2027-yili-sinav-takvimi-7d09wi-28090734.pdf"
+  },
+  {
+   "ad": "KPSS A Grubu Alan Bilgisi (18-19 Eylül)",
+   "sinav_tarihi": "2027-09-18",
+   "basvuru_baslangic": "2027-07-08",
+   "basvuru_bitis": "2027-07-19",
+   "gec_basvuru": "2027-07-28",
+   "kaynak": "https://dokuman.osym.gov.tr/web/2026/10/osym-2027-yili-sinav-takvimi-7d09wi-28090734.pdf"
+  },
+  {
+   "ad": "e-YDS 2027/10 İngilizce",
+   "sinav_tarihi": "2027-09-25",
+   "basvuru_baslangic": "2027-09-08",
+   "basvuru_bitis": "2027-09-16",
+   "gec_basvuru": "",
+   "kaynak": "https://dokuman.osym.gov.tr/web/2026/10/osym-2027-yili-sinav-takvimi-7d09wi-28090734.pdf"
+  },
+  {
+   "ad": "Hukuk Mesleklerine Giriş (HMGS/2)",
+   "sinav_tarihi": "2027-09-26",
+   "basvuru_baslangic": "2027-08-10",
+   "basvuru_bitis": "2027-08-18",
+   "gec_basvuru": "2027-08-25",
+   "kaynak": "https://dokuman.osym.gov.tr/web/2026/10/osym-2027-yili-sinav-takvimi-7d09wi-28090734.pdf"
+  },
+  {
+   "ad": "İdari Yargı Ön Sınavı (İYÖS)",
+   "sinav_tarihi": "2027-09-26",
+   "basvuru_baslangic": "2027-08-10",
+   "basvuru_bitis": "2027-08-18",
+   "gec_basvuru": "2027-08-25",
+   "kaynak": "https://dokuman.osym.gov.tr/web/2026/10/osym-2027-yili-sinav-takvimi-7d09wi-28090734.pdf"
+  },
+  {
+   "ad": "e-YDS 2027/11 Farsça, İngilizce",
+   "sinav_tarihi": "2027-10-16",
+   "basvuru_baslangic": "2027-09-29",
+   "basvuru_bitis": "2027-10-07",
+   "gec_basvuru": "",
+   "kaynak": "https://dokuman.osym.gov.tr/web/2026/10/osym-2027-yili-sinav-takvimi-7d09wi-28090734.pdf"
+  },
+  {
+   "ad": "Bitki Koruma Bayilik Sınavı (BKUBTS)",
+   "sinav_tarihi": "2027-10-17",
+   "basvuru_baslangic": "2027-09-01",
+   "basvuru_bitis": "2027-09-09",
+   "gec_basvuru": "2027-09-16",
+   "kaynak": "https://dokuman.osym.gov.tr/web/2026/10/osym-2027-yili-sinav-takvimi-7d09wi-28090734.pdf"
+  },
+  {
+   "ad": "Diş Hekimliği Uzmanlık (DUS)",
+   "sinav_tarihi": "2027-10-24",
+   "basvuru_baslangic": "2027-09-07",
+   "basvuru_bitis": "2027-09-15",
+   "gec_basvuru": "2027-09-23",
+   "kaynak": "https://dokuman.osym.gov.tr/web/2026/10/osym-2027-yili-sinav-takvimi-7d09wi-28090734.pdf"
+  },
+  {
+   "ad": "Eczacılık Uzmanlık (EUS)",
+   "sinav_tarihi": "2027-11-06",
+   "basvuru_baslangic": "2027-09-22",
+   "basvuru_bitis": "2027-09-30",
+   "gec_basvuru": "2027-10-07",
+   "kaynak": "https://dokuman.osym.gov.tr/web/2026/10/osym-2027-yili-sinav-takvimi-7d09wi-28090734.pdf"
+  },
+  {
+   "ad": "YDS/2",
+   "sinav_tarihi": "2027-11-21",
+   "basvuru_baslangic": "2027-10-05",
+   "basvuru_bitis": "2027-10-13",
+   "gec_basvuru": "2027-10-20",
+   "kaynak": "https://dokuman.osym.gov.tr/web/2026/10/osym-2027-yili-sinav-takvimi-7d09wi-28090734.pdf"
+  },
+  {
+   "ad": "ALES/3",
+   "sinav_tarihi": "2027-11-28",
+   "basvuru_baslangic": "2027-10-12",
+   "basvuru_bitis": "2027-10-20",
+   "gec_basvuru": "2027-10-27",
+   "kaynak": "https://dokuman.osym.gov.tr/web/2026/10/osym-2027-yili-sinav-takvimi-7d09wi-28090734.pdf"
+  },
+  {
+   "ad": "e-YDS 2027/12 İngilizce",
+   "sinav_tarihi": "2027-12-18",
+   "basvuru_baslangic": "2027-12-01",
+   "basvuru_bitis": "2027-12-09",
+   "gec_basvuru": "",
+   "kaynak": "https://dokuman.osym.gov.tr/web/2026/10/osym-2027-yili-sinav-takvimi-7d09wi-28090734.pdf"
+  }
+ ],
+ "surum": "1"
+}

@@ -1,0 +1,82 @@
+# KPSS İlan Bul: Android hazırlık notu
+
+## Çalışma kuralı
+- Proje sahibi yazılımda yeni. Her adımı sade Türkçe anlat.
+- Önce fikri tartış. “ekle” veya “uygula” denmeden değişiklik yapma.
+
+## Dosyalar
+- `www/index.html`: uygulamanın tamamı (tek dosya)
+- `www/config.js`: veri adresi, destek ürünleri, form ve sponsor ayarları
+- `www/veri.json`: ilanlar, haberler, ÖSYM takvimi
+- `araclar/ilan-ekle.html`: veri.json düzenleme formu (uygulamaya girmez)
+- `android/`: Capacitor 9 Android projesi (paket adı `com.kpssilanbul.app`). `www` değişince önce `npm run sync` çalıştır, sonra derle.
+- `android/app/src/main/java/com/kpssilanbul/app/TakvimPlugin.java`: "Takvime Ekle" için Android takvimini açan küçük eklenti
+- `index.html` içindeki `let VERI=` satırı, internet yokken ilk açılışta kullanılan yedek kopyadır. `veri.json` değişince bu satır da onunla eşitlenmeli.
+
+## Yayın (GitHub Pages)
+- Depo: https://github.com/serkanmisirli/kamupersonel (public). Site: https://serkanmisirli.github.io/kamupersonel/
+- Tüm proje bu depoda durur; site olarak yalnızca `www` klasörü yayınlanır.
+- `.github/workflows/site.yml`: `www` her değiştiğinde siteyi yeniden yayınlar. `veri.json` bozuksa yayın durur, eski site yayında kalır.
+- İlk kurulumda GitHub'da bir kez: Settings > Pages > Source: "GitHub Actions".
+- İlan güncellerken yeni `veri.json`, GitHub'da `www` klasörünün İÇİNE yüklenmeli (kök klasöre değil).
+- Commit'lerde kişisel e-posta değil, GitHub'ın `...@users.noreply.github.com` adresi kullanılır (depo ayarı: `git config user.email`).
+- Yayından sonra `config.js` içindeki `veriUrl` ve `siteUrl` doldurulup APK yeniden derlenmeli.
+
+## APK derleme (Windows)
+- Java: `E:\dev\jdk21` (tam JDK 21). PhpStorm'un Java'sı olmaz, içinde `jlink` yok. Android SDK ve Android Studio da `E:\dev` altında.
+- Proje yolunda "İ" harfi var; `android/gradle.properties` içinde `android.overridePathCheck=true` bu yüzden duruyor.
+```
+cd android
+set JAVA_HOME=E:\dev\jdk21
+gradlew.bat assembleDebug
+```
+- Çıktı: `android/app/build/outputs/apk/debug/app-debug.apk` (deneme APK'sı; Play'e yüklenmez, Play için imzalı AAB gerekir).
+
+## Değişmez kararlar
+- Üyelik yok, sunucu yok. Aday profili, favoriler ve başvurular yalnızca cihazda.
+- Firebase, analitik, reklam SDK’sı, sayaç ve takip parametresi yok.
+- E-posta adresi uygulamada görünmez; bildirim ve iletişim form ile.
+- Destek yalnızca Google Play Billing (1x/3x/5x), serbest tutar ve dış bağış linki yok.
+
+## Yapılacaklar (sırayla)
+1. ✅ Capacitor ile Android projesi; `www` klasörünü paketle.
+2. `config.js` içindeki `veriUrl` alanına yayındaki veri.json adresini yaz (GitHub Pages). Boşsa uygulama paketteki eski dosyayı okur. Aynı yerdeki `siteUrl` alanına da site adresini yaz; paylaş linkleri onu kullanır.
+3. ✅ Geri tuşu: önce açık menü/paneli kapatır, sonra sayfa geçmişinde geri gider, ana sayfada uygulamadan çıkar.
+4. ✅ Dış linkler sistem tarayıcısında açılıyor (Capacitor bunu kendisi yapıyor).
+5. ✅ Takvime Ekle: Android `ACTION_INSERT` (takvim izni istemez).
+6. Bildirim (aşağıda).
+7. Play Billing: ürün kimlikleri `config.js` ile aynı; satın almayı onayla ve tüket. Hazır olunca `config.js` içinde `destekAcik:true`.
+8. Yayın için imzalı AAB: imza anahtarını (keystore) güvenli yerde sakla; kaybolursa güncelleme yapılamaz.
+
+## Eşleştirme kuralları (uyar)
+- Şartı olan kadro, profilde o bilgi yoksa uygun sayılmaz (cinsiyet, boy-kilo, ehliyet, belge, deneyim, YDS).
+- Yaş, doğum tarihinden ilanın son başvuru gününe göre hesaplanır. Eski profillerde doğum tarihi yoksa girilen yaş kullanılır.
+- İlanda `kpssYil` varsa ve kadro KPSS istiyorsa, profildeki KPSS yılı o listede olmalı.
+- Boş il listesi tüm Türkiye demektir; il adları büyük/küçük harf farkı gözetmeden eşleşir.
+- Ehliyette üst sınıf alt sınıfı kapsar (C, B'yi kapsar). Meslek lisesi alanı, ilandaki "Alan: Dal" yazımıyla eşleşir.
+
+## Bildirim kuralları
+- Firebase yok: WorkManager ile günde bir kez veri.json kontrolü, yerel bildirim.
+- Varsayılan kapalı. Kullanıcı açınca POST_NOTIFICATIONS izni iste.
+- Günde en fazla 1 özet bildirim: “Sana uyan 2 yeni ilan var”. Uyan yoksa bildirim yok.
+- Aynı ilan için tekrar bildirme. 22.00-09.00 arası gönderme.
+- WorkManager zamanı kesin değildir; saat sözü verme.
+- DİKKAT: arka plan işi WebView `localStorage`’ını okuyamaz. Profil ve görülen ilanlar yerel depoya (ör. Capacitor Preferences veya seçilen arka plan eklentisinin deposu) taşınmalı; `uyar()` eşleştirme kuralları arka planda da aynı çalışmalı.
+
+## İzinler
+- Uygulama: şu an yalnızca INTERNET; bildirim gelince POST_NOTIFICATIONS, destek açılırsa BILLING.
+- `android:allowBackup="false"`: profil Google bulut yedeğine alınmaz.
+- WorkManager kendi teknik izinlerini ekleyebilir (ör. WAKE_LOCK, RECEIVE_BOOT_COMPLETED).
+- Konum, rehber, dosya, AD_ID olmayacak.
+
+## Yayın öncesi kontrol
+- [ ] Uçak modunda açılıyor, kayıtlı veri uyarısı görünüyor
+- [ ] Bozuk veri.json eski listeyi silmiyor
+- [ ] Eksik alanlı ilan “Eksik bilgi” gösteriyor, kaldırılan ilan arşive düşüyor
+- [ ] Açık ve gerçek ilanlar girildi, resmi kaynakla karşılaştırıldı
+- [ ] ÖSYM tarihleri resmi takvimle karşılaştırıldı
+- [ ] Gizlilik politikası internette yayında, Play “Veri güvenliği” formu dolduruldu
+- [ ] Uygulama için ayrı e-posta (Play’de herkese görünür; gelir açılırsa adres de görünür)
+- [ ] Play’in güncel test ve AAB yükleme şartları Play Console’dan kontrol edildi
+- [ ] Yeni kişisel geliştirici hesabı: en az 12 test kullanıcısı 14 gün kesintisiz kapalı testte (15-20 kişi bul)
+- [ ] Mağaza açıklamasında kaynaklar ve "resmi kurumu temsil etmez" uyarısı var (uygulamada var)

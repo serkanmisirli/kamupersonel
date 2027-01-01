@@ -1,0 +1,12 @@
+node_modules/
+# Derleme ciktilari ve imza anahtarlari asla depoya girmemeli
+*.apk
+*.aab
+*.jks
+*.keystore
+keystore.properties
+# Isletim sistemi ve editor dosyalari
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Uygulama simgesi: pano ve onay isareti -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M40,33H68A4,4 0 0 1 72,37V73A4,4 0 0 1 68,77H40A4,4 0 0 1 36,73V37A4,4 0 0 1 40,33Z"/>
+    <path android:fillColor="#FFD84D"
+        android:pathData="M48,29H60A2,2 0 0 1 62,31V35A2,2 0 0 1 60,37H48A2,2 0 0 1 46,35V31A2,2 0 0 1 48,29Z"/>
+    <path android:strokeColor="#0B5CAB" android:strokeWidth="5"
+        android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:pathData="M44,56L51,63L64,48"/>
+</vector>
