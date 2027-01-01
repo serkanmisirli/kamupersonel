@@ -13,6 +13,7 @@
 - `android/app/src/main/java/com/kpssilanbul/app/TakvimPlugin.java`: "Takvime Ekle" için Android takvimini açan küçük eklenti
 - `index.html` içindeki `let VERI=` satırı, internet yokken ilk açılışta kullanılan yedek kopyadır. Robot bu satıra dokunmaz (yalnızca elle girilen içerik ve ÖSYM takvimi); elle yapılan büyük değişikliklerden sonra eşitlenmeli.
 - `robot/ilan-robotu.mjs`: ilan robotu (aşağıda). `.github/workflows/robot.yml` onu günde iki kez çalıştırır.
+- `www/kariyerkapisi.js`: Kariyer Kapısı cevabını ilan biçimine çeviren ortak kod. Hem robot hem Android uygulaması kullanır; biri değişirse ikisi de aynı sonucu üretir.
 
 ## Yayın (GitHub Pages)
 - Depo: https://github.com/serkanmisirli/kamupersonel (public). Site: https://serkanmisirli.github.io/kamupersonel/
@@ -31,7 +32,9 @@
 - Robot elle girilen ilanlara ve `islenmedi` alanı olmayan (şartları işlenmiş) ilanlara dokunmaz. İşlenmemiş ilanları günde bir kez yeniler, RSS'ten düşüp kurumca kaldırılanı siler, süresi dolanı 30 gün sonra çıkarır.
 - Bir ilanın şartlarını işlemek için: `araclar/ilan-ekle.html` > "Yayındaki veri.json'u getir" > Düzenle > şartları gir > "Şartlar henüz işlenmedi" işaretini kaldır > indir > GitHub'da `www` içine yükle. Her zaman yayındaki en yeni dosyayla başla; eski dosya yüklenirse robotun son eklediği ilanlar bir sonraki çalışmaya kadar kaybolur.
 - Kariyer Kapısı biçimi değişirse robot hata verir ve dosyaya dokunmaz; GitHub e-postayla haber verir.
-- DİKKAT: GitHub sunucularından `api.kariyerkapisi.gov.tr`'ye bağlanılamıyor (adres çözülüyor, bağlantı zaman aşımı; yurt dışı engeli). RSS açılıyor. Bu yüzden GitHub'daki robot yeni ilanı yalnızca RSS bilgisiyle ekler (`detayEksik:true`, son tarih yok) ve uyarı yazar. Son tarih ve kadrolar, Türkiye'deki bir bilgisayardan `node robot/ilan-robotu.mjs` çalıştırılıp `www/veri.json` gönderilince tamamlanır (önce `git pull`).
+- DİKKAT: GitHub sunucularından `api.kariyerkapisi.gov.tr`'ye bağlanılamıyor (adres çözülüyor, bağlantı zaman aşımı; yurt dışı engeli). RSS açılıyor. Bu yüzden GitHub'daki robot yeni ilanı yalnızca RSS bilgisiyle ekler (`detayEksik:true`, son tarih yok) ve uyarı yazar.
+- Android uygulaması `detayEksik` ilanların son tarih ve kadrolarını telefondan, doğrudan Kariyer Kapısı servisinden tamamlar (Capacitor'un yerel `CapacitorHttp` eklentisi; tarayıcıdaki CORS engeline takılmaz). Yalnızca ilan numarası gönderilir. Sonuç telefonda `kkDetay` anahtarında saklanır; her ilan bir kez sorulur, 3 günde bir yenilenir, listeden düşen ilanın kaydı silinir. Sitede (tarayıcıda) bu ilanlar eksik kalır.
+- Site için de tamamlamak istenirse: Türkiye'deki bir bilgisayardan önce `git pull`, sonra `node robot/ilan-robotu.mjs`, sonra `www/veri.json` gönder.
 - Sonra eklenebilecek kaynaklar: memurlar.net haberleri (yalnızca başlık + link; içerik telifli), İŞKUR kamu işçi ilanları (form ile listeleniyor, zor).
 - Herkese açık depolarda zamanlanmış akışlar 60 gün hiç değişiklik olmazsa durur; robot her gün kayıt yaptığı için normalde durmaz. Durursa Actions sekmesinden yeniden açılır.
 
@@ -67,7 +70,8 @@ gradlew.bat assembleDebug
 - Yaş, doğum tarihinden ilanın son başvuru gününe göre hesaplanır. Eski profillerde doğum tarihi yoksa girilen yaş kullanılır.
 - İlanda `kpssYil` varsa ve kadro KPSS istiyorsa, profildeki KPSS yılı o listede olmalı.
 - Boş il listesi tüm Türkiye demektir; il adları büyük/küçük harf farkı gözetmeden eşleşir.
-- Ehliyette üst sınıf alt sınıfı kapsar (C, B'yi kapsar). Meslek lisesi alanı, ilandaki "Alan: Dal" yazımıyla eşleşir.
+- Ehliyette üst sınıf kapsadığı sınıfları da sayar; tablo Karayolları Trafik Yönetmeliği 85. maddeden (`EHL`; örn. D → M, B, B1, D1, F; CE+D → DE de). Profilde tüm yeni sınıflar var (M, A1, A2, A, B1, B, BE, C1, C1E, C, CE, D1, D1E, D, DE, F, G). Meslek lisesi alanı, ilandaki "Alan: Dal" yazımıyla eşleşir.
+- Belgede SRC1, SRC2'yi; SRC3, SRC4'ü kapsar (`BELGE`). Kadronun `s` değeri profildeki belge adıyla birebir aynı yazılmalı (örn. "SRC2 belgesi", "Psikoteknik belgesi").
 - Şartları işlenmemiş ilan (`islenmedi:true` ya da hiç kadrosu yok) hiçbir adaya "uygun" sayılmaz. Aday seçiliyken adayın il/tür/kurum tercihine uyuyorsa "Şartları kontrol et" notuyla, uyan ilanlardan sonra listelenir.
 
 ## Bildirim kuralları
@@ -90,7 +94,7 @@ gradlew.bat assembleDebug
 - [ ] Eksik alanlı ilan “Eksik bilgi” gösteriyor, kaldırılan ilan arşive düşüyor
 - [ ] Açık ve gerçek ilanlar girildi, resmi kaynakla karşılaştırıldı
 - [ ] ÖSYM tarihleri resmi takvimle karşılaştırıldı
-- [ ] Gizlilik politikası internette yayında, Play “Veri güvenliği” formu dolduruldu
+- [ ] Gizlilik politikası internette yayında, Play “Veri güvenliği” formu dolduruldu (site adresi + `#gizlilik` sayfasında KVKK aydınlatma metni var; yayından önce bir hukukçuya okutulmalı)
 - [ ] Uygulama için ayrı e-posta (Play’de herkese görünür; gelir açılırsa adres de görünür)
 - [ ] Play’in güncel test ve AAB yükleme şartları Play Console’dan kontrol edildi
 - [ ] Yeni kişisel geliştirici hesabı: en az 12 test kullanıcısı 14 gün kesintisiz kapalı testte (15-20 kişi bul)
