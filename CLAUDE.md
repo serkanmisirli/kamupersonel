@@ -31,6 +31,7 @@
 - Robot elle girilen ilanlara ve `islenmedi` alanı olmayan (şartları işlenmiş) ilanlara dokunmaz. İşlenmemiş ilanları günde bir kez yeniler, RSS'ten düşüp kurumca kaldırılanı siler, süresi dolanı 30 gün sonra çıkarır.
 - Bir ilanın şartlarını işlemek için: `araclar/ilan-ekle.html` > "Yayındaki veri.json'u getir" > Düzenle > şartları gir > "Şartlar henüz işlenmedi" işaretini kaldır > indir > GitHub'da `www` içine yükle. Her zaman yayındaki en yeni dosyayla başla; eski dosya yüklenirse robotun son eklediği ilanlar bir sonraki çalışmaya kadar kaybolur.
 - Kariyer Kapısı biçimi değişirse robot hata verir ve dosyaya dokunmaz; GitHub e-postayla haber verir.
+- DİKKAT: GitHub sunucularından `api.kariyerkapisi.gov.tr`'ye bağlanılamıyor (adres çözülüyor, bağlantı zaman aşımı; yurt dışı engeli). RSS açılıyor. Bu yüzden GitHub'daki robot yeni ilanı yalnızca RSS bilgisiyle ekler (`detayEksik:true`, son tarih yok) ve uyarı yazar. Son tarih ve kadrolar, Türkiye'deki bir bilgisayardan `node robot/ilan-robotu.mjs` çalıştırılıp `www/veri.json` gönderilince tamamlanır (önce `git pull`).
 - Sonra eklenebilecek kaynaklar: memurlar.net haberleri (yalnızca başlık + link; içerik telifli), İŞKUR kamu işçi ilanları (form ile listeleniyor, zor).
 - Herkese açık depolarda zamanlanmış akışlar 60 gün hiç değişiklik olmazsa durur; robot her gün kayıt yaptığı için normalde durmaz. Durursa Actions sekmesinden yeniden açılır.
 
