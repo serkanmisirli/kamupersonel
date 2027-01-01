@@ -24,10 +24,13 @@ fieldset{border:1px solid var(--line);border-radius:8px;margin:10px 0;padding:8p
 <main>
 <h1>İlan Ekle</h1>
 <h2>1. Mevcut dosyanı seç</h2>
+<button type="button" id="getir">Yayındaki veri.json'u getir</button>
+<p>ya da bilgisayardaki dosyayı seç:</p>
 <input type="file" id="dosya" accept=".json,application/json">
 <h2 id="fb">2. Yeni ilan</h2>
 <form id="f">
 <input id="kurum" placeholder="Kurum adı" required>
+<input id="bas" placeholder="İlan başlığı (isteğe bağlı)">
 <select id="tur"><option>Memur</option><option>Sözleşmeli</option><option>İşçi</option></select>
 <label>Son başvuru<input id="son" type="date" required></label>
 <input id="yas" type="number" placeholder="En fazla yaş (örn. 34)">
@@ -35,6 +38,7 @@ fieldset{border:1px solid var(--line);border-radius:8px;margin:10px 0;padding:8p
 <input id="il" placeholder="İller, virgülle: Ankara, İstanbul (boş = tüm Türkiye)">
 <input id="ky" placeholder="Geçerli KPSS yılı, virgülle: 2026 (şart yoksa boş)">
 <textarea id="ozet" rows="2" placeholder="Kısa özet (kendi cümlelerinle)"></textarea>
+<label class="sec"><input id="isl" type="checkbox">Şartlar henüz işlenmedi (robot ilanı; eşleştirmeye girmez). Şartları girdiysen işareti kaldır.</label>
 <div id="poz"></div>
 <button type="button" id="pe">+ Pozisyon ekle</button>
 <button id="kaydet">İlanı listeye ekle</button>
@@ -61,7 +65,7 @@ try{const t=JSON.parse(localStorage.getItem("taslak"));if(t){veri=t;yuklendi=tru
 const mesaj=t=>$("m").textContent=t;
 const sakla=()=>{try{localStorage.setItem("taslak",JSON.stringify(veri))}catch(e){}};
 function liste(){
-  const kayit=[...(veri.ilanlar||[]).map(x=>["ilanlar",x,x.kurum+" ("+x.son+")"]),...(veri.haberler||[]).map(x=>["haberler",x,"Haber: "+x.baslik])];
+  const kayit=[...(veri.ilanlar||[]).map(x=>["ilanlar",x,x.kurum+(x.baslik?" - "+x.baslik:"")+" ("+x.son+")"+(x.islenmedi?" · şartlar işlenmedi":"")]),...(veri.haberler||[]).map(x=>["haberler",x,"Haber: "+x.baslik])];
   $("l").replaceChildren(...kayit.map(([k,x,ad])=>{
     const p=document.createElement("p"),b=document.createElement("button");
     p.textContent=ad;b.type="button";b.textContent="Sil";
@@ -79,7 +83,7 @@ function formTemizle(){
 }
 function duzenle(x){
   formTemizle();duz=x;
-  $("kurum").value=x.kurum||"";$("tur").value=x.tur||"Memur";$("son").value=x.son||"";$("yas").value=x.yasMax&&x.yasMax<99?x.yasMax:"";
+  $("kurum").value=x.kurum||"";$("bas").value=x.baslik||"";$("isl").checked=!!x.islenmedi;$("tur").value=x.tur||"Memur";$("son").value=x.son||"";$("yas").value=x.yasMax&&x.yasMax<99?x.yasMax:"";
   $("link").value=x.link||"";$("il").value=(x.il||[]).join(", ");$("ozet").value=x.ozet||"";$("ky").value=(x.kpssYil||[]).join(", ");
   $("poz").replaceChildren();(x.pozisyonlar||[]).forEach(q=>pozisyon(q));
   $("fb").textContent="2. İlanı düzenle";$("kaydet").textContent="Değişiklikleri kaydet";$("vz").hidden=false;
@@ -93,7 +97,7 @@ function pozisyon(q={}){
     +'<select name="c" aria-label="Cinsiyet"><option value="">Cinsiyet şartı yok</option><option value="K">Yalnız kadın</option><option value="E">Yalnız erkek</option></select>'
     +'<input name="boy" type="number" min="0" placeholder="En az boy, cm (yoksa boş)"><input name="dy" type="number" min="0" placeholder="En az deneyim, yıl (yoksa boş)"><input name="yds" type="number" min="0" max="100" step="0.01" placeholder="En az YDS (yoksa boş)">'
     +'<label class="sec"><input name="ao" type="checkbox">Örgün öğrenciler başvuramaz</label>'
-    +'<input name="ek" placeholder="Ek not (sadece yazı, eşleştirmede kullanılmaz)"><button type="button" name="cikar">Bu pozisyonu çıkar</button>';
+    +'<textarea name="ek" rows="2" placeholder="Ek not / şart metni (sadece yazı, eşleştirmede kullanılmaz)"></textarea><button type="button" name="cikar">Bu pozisyonu çıkar</button>';
   const g=n=>s.querySelector(`[name=${n}]`);
   for(const n of ["ad","d","ek",...METIN])if(q[n]!=null){if(g(n).options&&![...g(n).options].some(o=>o.value===q[n]))g(n).add(new Option(q[n]));g(n).value=q[n]}
   for(const n of ["p","n",...SAYI])g(n).value=q[n]||"";
@@ -103,6 +107,12 @@ function pozisyon(q={}){
 }
 $("pe").onclick=()=>pozisyon();
 $("vz").onclick=formTemizle;
+// Robot yayindaki dosyayi gunde iki kez gunceller: duzenlemeye her zaman en yeni dosyayla basla
+$("getir").onclick=async()=>{
+  try{const r=await fetch("https://serkanmisirli.github.io/kamupersonel/veri.json",{cache:"no-store"});const v=await r.json();if(!Array.isArray(v.ilanlar))throw 0;
+    veri=v;veri.haberler=veri.haberler||[];yuklendi=true;formTemizle();sakla();liste();mesaj("Yayındaki dosya getirildi: "+v.ilanlar.length+" ilan.")}
+  catch(x){mesaj("Yayındaki dosya getirilemedi. İnterneti kontrol et ya da dosyayı bilgisayardan seç.")}
+};
 $("dosya").onchange=async e=>{
   try{const v=JSON.parse(await e.target.files[0].text());if(!Array.isArray(v.ilanlar))throw 0;
     veri=v;veri.haberler=veri.haberler||[];yuklendi=true;formTemizle();sakla();liste();mesaj("Dosya yüklendi: "+v.ilanlar.length+" ilan.")}
@@ -118,6 +128,9 @@ $("f").onsubmit=e=>{e.preventDefault();
   // Duzenlemede kimlik ve formda olmayan alanlar (detay, pdf...) korunur
   const yeni={...duz,id:duz?.id||"i"+Date.now(),kurum:$("kurum").value.trim(),tur:$("tur").value,son:$("son").value,yasMax:+$("yas").value||99,link:$("link").value.trim(),il:$("il").value.split(",").map(t=>t.trim()).filter(Boolean),ozet:$("ozet").value.trim(),kontrol:new Date().toLocaleDateString("tr-TR"),pozisyonlar:poz};
   const ky=$("ky").value.split(",").map(t=>+t.trim()).filter(Boolean);if(ky.length)yeni.kpssYil=ky;else delete yeni.kpssYil;
+  const bas=$("bas").value.trim();if(bas)yeni.baslik=bas;else delete yeni.baslik;
+  // Isaret kalkinca ilan eslestirmeye girer ve robot bu ilana bir daha dokunmaz
+  if($("isl").checked)yeni.islenmedi=true;else delete yeni.islenmedi;
   const sira=veri.ilanlar.indexOf(duz),eskiydi=!!duz;
   if(sira>-1)veri.ilanlar[sira]=yeni;else veri.ilanlar.push(yeni);
   formTemizle();sakla();liste();mesaj((eskiydi?"İlan güncellendi.":"İlan eklendi.")+" İşin bitince dosyayı indir.");

@@ -11,7 +11,8 @@
 - `araclar/ilan-ekle.html`: veri.json düzenleme formu (uygulamaya girmez)
 - `android/`: Capacitor 9 Android projesi (paket adı `com.kpssilanbul.app`). `www` değişince önce `npm run sync` çalıştır, sonra derle.
 - `android/app/src/main/java/com/kpssilanbul/app/TakvimPlugin.java`: "Takvime Ekle" için Android takvimini açan küçük eklenti
-- `index.html` içindeki `let VERI=` satırı, internet yokken ilk açılışta kullanılan yedek kopyadır. `veri.json` değişince bu satır da onunla eşitlenmeli.
+- `index.html` içindeki `let VERI=` satırı, internet yokken ilk açılışta kullanılan yedek kopyadır. Robot bu satıra dokunmaz (yalnızca elle girilen içerik ve ÖSYM takvimi); elle yapılan büyük değişikliklerden sonra eşitlenmeli.
+- `robot/ilan-robotu.mjs`: ilan robotu (aşağıda). `.github/workflows/robot.yml` onu günde iki kez çalıştırır.
 
 ## Yayın (GitHub Pages)
 - Depo: https://github.com/serkanmisirli/kamupersonel (public). Site: https://serkanmisirli.github.io/kamupersonel/
@@ -20,7 +21,18 @@
 - İlk kurulumda GitHub'da bir kez: Settings > Pages > Source: "GitHub Actions".
 - İlan güncellerken yeni `veri.json`, GitHub'da `www` klasörünün İÇİNE yüklenmeli (kök klasöre değil).
 - Commit'lerde kişisel e-posta değil, GitHub'ın `...@users.noreply.github.com` adresi kullanılır (depo ayarı: `git config user.email`).
-- Yayından sonra `config.js` içindeki `veriUrl` ve `siteUrl` doldurulup APK yeniden derlenmeli.
+- `config.js` içindeki `veriUrl` ve `siteUrl` yayındaki adresleri gösteriyor; uygulama her açılışta ilanları siteden çeker, yeni ilan için APK gerekmez.
+
+## İlan robotu
+- Kaynak: Kariyer Kapısı resmi RSS (`https://kariyerkapisi.gov.tr/RSS`) + herkese açık ilan servisi (`api.kariyerkapisi.gov.tr/api/ilan/GetIlanPreviewPublic` ve `altilan/GetAltIlanInfoByIlanIdPublic`, POST `{ilanGuid}`). Kurumlar personel alımlarını burada ilan etmek zorunda.
+- Günde iki kez (08.17 ve 17.17) çalışır; değişiklik varsa `www/veri.json`'u kaydeder ve "Siteyi yayinla" akışını başlatır. Elle: GitHub > Actions > Ilan robotu > Run workflow.
+- Alınmayan türler: akademik (öğretim üyesi/görevlisi, araştırma görevlisi), askeri, yurt dışı eğitim, belge başvurusu, görevde yükselme, yeterlik.
+- Robot ilanı: `source_type:"kariyerkapisi"`, `islenmedi:true`, kadro adı, il, kişi sayısı ve resmi şart metni (`ek`). Şartlar (öğrenim, puan, bölüm...) otomatik çıkarılmaz.
+- Robot elle girilen ilanlara ve `islenmedi` alanı olmayan (şartları işlenmiş) ilanlara dokunmaz. İşlenmemiş ilanları günde bir kez yeniler, RSS'ten düşüp kurumca kaldırılanı siler, süresi dolanı 30 gün sonra çıkarır.
+- Bir ilanın şartlarını işlemek için: `araclar/ilan-ekle.html` > "Yayındaki veri.json'u getir" > Düzenle > şartları gir > "Şartlar henüz işlenmedi" işaretini kaldır > indir > GitHub'da `www` içine yükle. Her zaman yayındaki en yeni dosyayla başla; eski dosya yüklenirse robotun son eklediği ilanlar bir sonraki çalışmaya kadar kaybolur.
+- Kariyer Kapısı biçimi değişirse robot hata verir ve dosyaya dokunmaz; GitHub e-postayla haber verir.
+- Sonra eklenebilecek kaynaklar: memurlar.net haberleri (yalnızca başlık + link; içerik telifli), İŞKUR kamu işçi ilanları (form ile listeleniyor, zor).
+- Herkese açık depolarda zamanlanmış akışlar 60 gün hiç değişiklik olmazsa durur; robot her gün kayıt yaptığı için normalde durmaz. Durursa Actions sekmesinden yeniden açılır.
 
 ## APK derleme (Windows)
 - Java: `E:\dev\jdk21` (tam JDK 21). PhpStorm'un Java'sı olmaz, içinde `jlink` yok. Android SDK ve Android Studio da `E:\dev` altında.
@@ -40,13 +52,14 @@ gradlew.bat assembleDebug
 
 ## Yapılacaklar (sırayla)
 1. ✅ Capacitor ile Android projesi; `www` klasörünü paketle.
-2. `config.js` içindeki `veriUrl` alanına yayındaki veri.json adresini yaz (GitHub Pages). Boşsa uygulama paketteki eski dosyayı okur. Aynı yerdeki `siteUrl` alanına da site adresini yaz; paylaş linkleri onu kullanır.
+2. ✅ `config.js` içindeki `veriUrl` alanına yayındaki veri.json adresini yaz (GitHub Pages). Boşsa uygulama paketteki eski dosyayı okur. Aynı yerdeki `siteUrl` alanına da site adresini yaz; paylaş linkleri onu kullanır.
 3. ✅ Geri tuşu: önce açık menü/paneli kapatır, sonra sayfa geçmişinde geri gider, ana sayfada uygulamadan çıkar.
 4. ✅ Dış linkler sistem tarayıcısında açılıyor (Capacitor bunu kendisi yapıyor).
 5. ✅ Takvime Ekle: Android `ACTION_INSERT` (takvim izni istemez).
 6. Bildirim (aşağıda).
 7. Play Billing: ürün kimlikleri `config.js` ile aynı; satın almayı onayla ve tüket. Hazır olunca `config.js` içinde `destekAcik:true`.
 8. Yayın için imzalı AAB: imza anahtarını (keystore) güvenli yerde sakla; kaybolursa güncelleme yapılamaz.
+9. ✅ İlan robotu (Kariyer Kapısı), yukarıda.
 
 ## Eşleştirme kuralları (uyar)
 - Şartı olan kadro, profilde o bilgi yoksa uygun sayılmaz (cinsiyet, boy-kilo, ehliyet, belge, deneyim, YDS).
@@ -54,6 +67,7 @@ gradlew.bat assembleDebug
 - İlanda `kpssYil` varsa ve kadro KPSS istiyorsa, profildeki KPSS yılı o listede olmalı.
 - Boş il listesi tüm Türkiye demektir; il adları büyük/küçük harf farkı gözetmeden eşleşir.
 - Ehliyette üst sınıf alt sınıfı kapsar (C, B'yi kapsar). Meslek lisesi alanı, ilandaki "Alan: Dal" yazımıyla eşleşir.
+- Şartları işlenmemiş ilan (`islenmedi:true` ya da hiç kadrosu yok) hiçbir adaya "uygun" sayılmaz. Aday seçiliyken adayın il/tür/kurum tercihine uyuyorsa "Şartları kontrol et" notuyla, uyan ilanlardan sonra listelenir.
 
 ## Bildirim kuralları
 - Firebase yok: WorkManager ile günde bir kez veri.json kontrolü, yerel bildirim.

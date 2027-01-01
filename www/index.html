@@ -51,6 +51,8 @@ aside{width:min(420px,94%)!important}
 #rozet{background:#ffd84d;color:#14233b;padding:6px 10px;border-radius:6px;font-size:.85rem}
 .acil{background:#c62828;color:#fff;border-radius:4px;padding:0 6px}.kaynak{display:inline-block;border:1px solid var(--acc);border-radius:6px;padding:4px 10px;margin:4px 6px 0 0;font-size:.85rem;text-decoration:none}
 .resmi{font-size:.8rem;text-align:center;margin:8px 0 0}
+.bas{font-weight:600;margin:2px 0 4px}
+.kontrol{border-left:4px solid #e0a800;background:#ffd84d26;padding:6px 10px;margin:6px 0;font-size:.9rem}
 .kisa{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}.kisa a{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 2px;text-align:center;text-decoration:none;color:var(--ink);font-size:1.4rem}.kisa span{display:block;font-size:.75rem}
 </style>
 </head>
@@ -84,7 +86,7 @@ aside{width:min(420px,94%)!important}
 <section id="sn"><h2>Yaklaşan ÖSYM Sınavları</h2><input id="sara" type="search" placeholder="Sınav ara (KPSS, ALES, YDS...)" aria-label="Sınav ara"><p>2027 takviminde KPSS Ön Lisans ve Ortaöğretim yok.</p><div id="sl"></div><button class="btn" id="daha" type="button">Daha fazla göster</button></section>
 <section id="sb"><h2>Başvurduklarım</h2><div id="bl"></div><h2>Kaydettiklerim</h2><div id="fl"></div></section>
 <section id="sk"><h2>Destek ol</h2><p>Uygulama ücretsiz. Emeğimize katkıda bulunmak istersen destek seçeneği yakında burada olacak. Destek vermesen de tüm özellikler açık.</p><div id="ur"></div></section>
-<section id="sg"><h2>Hakkında ve gizlilik</h2><p><b>Aday bilgilerin, kayıtların ve tercihlerin yalnızca bu cihazda saklanır; bize gönderilmez.</b></p><p>Bu uygulama ÖSYM, Kariyer Kapısı veya herhangi bir kamu kurumuyla bağlantılı değildir ve onları temsil etmez. Bilgiler kurumların resmi duyurularından derlenir; her ilanda resmi kaynak bağlantısı vardır.</p><p>Site barındırıcısı (GitHub) ziyaretçi IP adresini güvenlik için kaydedebilir. Form gönderirsen yazdıkların Google üzerinden bize ulaşır.</p>
+<section id="sg"><h2>Hakkında ve gizlilik</h2><p><b>Aday bilgilerin, kayıtların ve tercihlerin yalnızca bu cihazda saklanır; bize gönderilmez.</b></p><p>Bu uygulama ÖSYM, Kariyer Kapısı veya herhangi bir kamu kurumuyla bağlantılı değildir ve onları temsil etmez. Bilgiler kurumların resmi duyurularından derlenir; her ilanda resmi kaynak bağlantısı vardır.</p><p>İlanların çoğu Kariyer Kapısı'nın herkese açık ilan listesinden günde iki kez otomatik alınır. Şartları henüz uygulamaya işlenmemiş ilanlarda uygunluk gösterilmez; "Şartları kontrol et" notu çıkar, şartları resmi ilandan oku.</p><p>Site barındırıcısı (GitHub) ziyaretçi IP adresini güvenlik için kaydedebilir. Form gönderirsen yazdıkların Google üzerinden bize ulaşır.</p>
 <p>Aday bilgilerini 👤 panelinden istediğin zaman silebilirsin.</p>
 <p>Listeler bilgilendirme amaçlıdır ve hata içerebilir. Geçerli olan resmi ilandır.</p></section>
 </main>
@@ -110,9 +112,13 @@ const dalBelirsiz=(q,u)=>u.d==="lise"&&q.b.length>0&&!u.b.includes(":")&&!q.b.so
 const yas=(u,t)=>{if(!u.dt)return +u.y||0;const [a,b,c]=u.dt.split("-").map(Number),[x,y,z]=(gecerli(t)&&t[0]!=="9"?t:bugunStr()).split("-").map(Number);return x-a-(y<b||(y===b&&z<c)?1:0)};
 // Bos il listesi tum Turkiye demektir
 const ilUyar=(i,q,il)=>!yer(i,q).length||yer(i,q).some(x=>ayni(x,il));
-const uyar=(i,q,u)=>(!q.d||q.d===u.d)&&(!q.b.length||q.b.some(b=>bolumUyar(b,u)))&&u.p>=q.p&&(!q.p||!i.kpssYil?.length||i.kpssYil.map(String).includes(String(u.ky)))&&yas(u,i.son)>=18&&yas(u,i.son)<=i.yasMax&&(!q.e||ehliyetVar(u,q.e))&&(!q.c||u.c===q.c)&&(!q.boy||(u.boy>=q.boy&&u.kg>0&&Math.abs(u.boy-100-u.kg)<=15))&&(!q.s||(u.s||[]).includes(q.s))&&(!q.dy||u.dy>=q.dy)&&(!q.yds||u.yds>=q.yds)&&(!q.ao||!u.ogr)&&(!u.il?.length||u.il.some(x=>ilUyar(i,q,x)))&&(!u.t?.length||u.t.includes(i.tur))&&(!u.k?.length||u.k.includes(i.kurum)||u.k.includes(i.grup));
+// Adayin il, tur ve kurum tercihleri: sartlari islenmemis ilanlarda da kullanilir
+const tercih=(i,q,u)=>(!u.il?.length||u.il.some(x=>ilUyar(i,q,x)))&&(!u.t?.length||u.t.includes(i.tur))&&(!u.k?.length||u.k.includes(i.kurum)||u.k.includes(i.grup));
+// Sartlari islenmemis ilan (robotun ekledigi ya da kadrosu girilmemis) hicbir adaya "uygun" sayilmaz; "kontrol et" gosterilir
+const uyar=(i,q,u)=>!i.islenmedi&&(!q.d||q.d===u.d)&&(!q.b.length||q.b.some(b=>bolumUyar(b,u)))&&u.p>=q.p&&(!q.p||!i.kpssYil?.length||i.kpssYil.map(String).includes(String(u.ky)))&&yas(u,i.son)>=18&&yas(u,i.son)<=i.yasMax&&(!q.e||ehliyetVar(u,q.e))&&(!q.c||u.c===q.c)&&(!q.boy||(u.boy>=q.boy&&u.kg>0&&Math.abs(u.boy-100-u.kg)<=15))&&(!q.s||(u.s||[]).includes(q.s))&&(!q.dy||u.dy>=q.dy)&&(!q.yds||u.yds>=q.yds)&&(!q.ao||!u.ogr)&&tercih(i,q,u);
 // veri.json'dan gelen her metin temiz() ile, her link https() ile yazilir
 const https=u=>/^https:\/\//i.test(u||"")?String(u):"";
+const satir=t=>temiz(t).replaceAll("\n","<br>");
 const dis=(h,t)=>`<a href="${temiz(h)}" target="_blank" rel="noopener">${t}</a>`;
 // APK icinde location telefonun ic adresidir (localhost); o yuzden config'teki site adresi, yoksa resmi link paylasilir
 const site=()=>(https(CONFIG.siteUrl)||(location.protocol==="https:"&&location.hostname!=="localhost"?location.href:"")).split("#")[0];
@@ -122,9 +128,9 @@ let gorulen=oku("gorulen")||[];
 const yer=(i,q)=>q.il||i.il||[];
 const meslek=q=>q.ad.replace(/ \(.*| [IV]+\. Grup/,"");
 const kucuk=t=>t.toLocaleLowerCase("tr");
-const suz=(i,q)=>(!$("fi").value||ilUyar(i,q,$("fi").value))&&(!$("fm").value||meslek(q)===$("fm").value)&&kucuk(i.kurum+" "+q.ad+" "+q.b.join(" ")).includes(kucuk($("ara").value.trim()));
+const suz=(i,q)=>(!$("fi").value||ilUyar(i,q,$("fi").value))&&(!$("fm").value||meslek(q)===$("fm").value)&&kucuk(i.kurum+" "+(i.baslik||"")+" "+q.ad+" "+q.b.join(" ")).includes(kucuk($("ara").value.trim()));
 function doldur(){
-  for(const [id,d] of [["fi",IL.split(" ")],["fm",VERI.ilanlar.flatMap(i=>i.pozisyonlar.map(meslek))],["fk",[...KURUM,...VERI.ilanlar.map(i=>i.kurum)]]])
+  for(const [id,d] of [["fi",IL.split(" ")],["fm",VERI.ilanlar.filter(i=>!i.islenmedi).flatMap(i=>i.pozisyonlar.map(meslek))],["fk",[...KURUM,...VERI.ilanlar.map(i=>i.kurum)]]])
     $(id).replaceChildren(new Option("Tümü",""),...[...new Set(d)].sort((a,b)=>a.localeCompare(b,"tr")).map(t=>new Option(t,t)));
 }
 const gunKaldi=i=>Math.round((Date.parse(i.son)-Date.parse(bugunStr()))/864e5);
@@ -153,8 +159,9 @@ document.addEventListener("toggle",e=>{
 function yeniler(){
   const b=new Date().toLocaleDateString("sv-SE"),a=adaylar[0],g=i=>gorulen.includes(i.id);
   $("hos").textContent=a?.ad?"Hoş geldin "+a.ad+"!":"Hoş geldiniz!";
-  $("ozet").textContent=a?"Profiline uyan "+VERI.ilanlar.filter(i=>i.son>=b&&!i.arsiv&&i.pozisyonlar.some(q=>uyar(i,q,a))).length+" açık ilan var.":"";
-  $("yl").innerHTML=VERI.ilanlar.filter(i=>i.son>=b&&!i.arsiv).sort(sirala).slice(0,3).map(i=>`<a class="hk" href="#ilanlar"><b>${temiz(i.kurum)}</b> ${g(i)?"":'<span class="yeni">Yeni</span>'}<span>${temiz(i.tur)}, son başvuru ${i.son[0]==="9"?"belirtilmemiş":i.son.split("-").reverse().join(".")}${a&&i.pozisyonlar.some(q=>uyar(i,q,a))?". Sana uygun":""}</span></a>`).join("")||"<p>Açık ilan yok.</p>";
+  const acik=VERI.ilanlar.filter(i=>i.son>=b&&!i.arsiv),bak=a?acik.filter(i=>i.islenmedi&&i.pozisyonlar.some(q=>tercih(i,q,a))).length:0;
+  $("ozet").textContent=a?"Profiline uyan "+acik.filter(i=>i.pozisyonlar.some(q=>uyar(i,q,a))).length+" açık ilan var."+(bak?" "+bak+" ilanın şartlarını ayrıca kontrol et.":""):"";
+  $("yl").innerHTML=VERI.ilanlar.filter(i=>i.son>=b&&!i.arsiv).sort(sirala).slice(0,3).map(i=>`<a class="hk" href="#ilanlar"><b>${temiz(i.kurum)}</b> ${g(i)?"":'<span class="yeni">Yeni</span>'}<span>${i.baslik?temiz(i.baslik)+". ":""}${temiz(i.tur)}, son başvuru ${i.son[0]==="9"?"belirtilmemiş":i.son.split("-").reverse().join(".")}${a&&i.pozisyonlar.some(q=>uyar(i,q,a))?". Sana uygun":a&&i.islenmedi?". Şartları kontrol et":""}</span></a>`).join("")||"<p>Açık ilan yok.</p>";
 }
 function ilanlar(){
   yeniler();
@@ -162,15 +169,16 @@ function ilanlar(){
   $("kim").replaceChildren(new Option("Tümü",-1),...adaylar.map((a,n)=>new Option(isim(a,n),n)));
   $("kim").value=u?sec:-1;
   const kapali=i=>i.son<bugun||!!i.arsiv;
-  const l=VERI.ilanlar.filter(i=>(!$("tur").value||i.tur===$("tur").value)&&(!$("fk").value||i.kurum===$("fk").value||i.grup===$("fk").value)&&i.pozisyonlar.some(q=>(!u||uyar(i,q,u))&&suz(i,q)))
-    .filter(gorunur).sort(sirala);
+  const l=VERI.ilanlar.filter(i=>(!$("tur").value||i.tur===$("tur").value)&&(!$("fk").value||i.kurum===$("fk").value||i.grup===$("fk").value)&&i.pozisyonlar.some(q=>(!u||uyar(i,q,u)||(i.islenmedi&&tercih(i,q,u)))&&suz(i,q)))
+    .filter(gorunur).sort(u?(a,b)=>grup(a)-grup(b)||!!a.islenmedi-!!b.islenmedi||a.son.localeCompare(b.son):sirala);
+  // Aday seciliyken sartlari islenmemis ilanlar da (tercihlerine uyuyorsa) "kontrol et" notuyla, uyanlardan sonra gelir
   $("ib").textContent=u?isim(u,sec)+" için ilanlar":"Tüm ilanlar";
   $("il").innerHTML=l.map(i=>{
     const g=Math.round((Date.parse(i.son)-Date.parse(bugun))/864e5),tarih=i.son.split("-").reverse().join(".");
-    const poz=i.pozisyonlar.filter(q=>(!u||uyar(i,q,u))&&suz(i,q));
+    const poz=i.islenmedi?i.pozisyonlar.filter(q=>q.ad!=="Pozisyon bilgisi eksik"&&suz(i,q)):i.pozisyonlar.filter(q=>(!u||uyar(i,q,u))&&suz(i,q));
     const kimler=u?[]:adaylar.filter(a=>i.pozisyonlar.some(q=>uyar(i,q,a))).map(a=>a.ad||"Aday");
-    return `<article data-id="${temiz(i.id)}"><h3>${temiz(i.kurum)}</h3>${!kapali(i)&&!gorulen.includes(i.id)?'<span class="yeni">Yeni</span>':""}<p>${temiz(i.tur)}. <b>${i.arsiv?"Arşiv / Doğrulanamadı":kapali(i)?"Arşiv, başvuru kapandı":i.son[0]==="9"?"Son tarih belirtilmemiş":acil(g)}</b>${i.son[0]==="9"?"":" ("+tarih+")"}${i.eksik?.length?"<br>Eksik bilgi: "+i.eksik.join(", "):""}</p>
-<details><summary>Detay görüntüle</summary><p>${temiz(i.ozet)}</p><p>${u?"Uyan":"Toplam"} pozisyon: ${poz.length}</p>${kimler.length?"<p>Uyan adaylar: "+temiz(kimler.join(", "))+"</p>":""}<a class="btn tum" href="#ilan-${temiz(i.id)}">İlan detayına git →</a></details>${kaynak(i.kaynak||i.link)}</article>`;
+    return `<article data-id="${temiz(i.id)}"><h3>${temiz(i.kurum)}</h3>${!kapali(i)&&!gorulen.includes(i.id)?'<span class="yeni">Yeni</span>':""}${i.baslik?'<p class="bas">'+temiz(i.baslik)+"</p>":""}${i.islenmedi?'<p class="kontrol">Şartlar henüz işlenmedi. Sana uyup uymadığını ilandan kontrol et.</p>':""}<p>${temiz(i.tur)}. <b>${i.arsiv?"Arşiv / Doğrulanamadı":kapali(i)?"Arşiv, başvuru kapandı":i.son[0]==="9"?"Son tarih belirtilmemiş":acil(g)}</b>${i.son[0]==="9"?"":" ("+tarih+")"}${i.eksik?.length?"<br>Eksik bilgi: "+i.eksik.join(", "):""}</p>
+<details><summary>Detay görüntüle</summary><p>${temiz(i.ozet)}</p><p>${i.islenmedi?(poz.length?"Kadro: "+poz.length:"Kadro bilgisi resmi ilanda"):(u?"Uyan":"Toplam")+" pozisyon: "+poz.length}</p>${kimler.length?"<p>Uyan adaylar: "+temiz(kimler.join(", "))+"</p>":""}<a class="btn tum" href="#ilan-${temiz(i.id)}">İlan detayına git →</a></details>${kaynak(i.kaynak||i.link)}</article>`;
   }).join("")||"<p>Uyan ilan yok.</p>";
 }
 function basvurular(){
@@ -216,13 +224,13 @@ const sartlar=q=>[q.e&&q.e+" ehliyet",q.s,q.c&&(q.c==="K"?"kadın adaylar":"erke
 function ilanDetay(s){
   const i=VERI.ilanlar.find(x=>"ilan-"+x.id===s);
   if(!i){$("hd").innerHTML="<p>İlan bulunamadı.</p>";return}
-  const a=adaylar[dsec],kapali=i.son<bugunStr()||!!i.arsiv,tarih=i.son[0]==="9"?"belirtilmemiş":i.son.split("-").reverse().join(".");
+  const a=adaylar[dsec],kadro=i.pozisyonlar.filter(q=>q.ad!=="Pozisyon bilgisi eksik"),kapali=i.son<bugunStr()||!!i.arsiv,tarih=i.son[0]==="9"?"belirtilmemiş":i.son.split("-").reverse().join(".");
   if(!gorulen.includes(i.id)){gorulen.push(i.id);try{localStorage.setItem("gorulen",JSON.stringify(gorulen))}catch(x){}}
-  $("hd").innerHTML=`<button class="btn" id="asagi" type="button">⬇ Başvuru bölümüne in</button><article data-id="${temiz(i.id)}"><h3>${temiz(i.kurum)}</h3><p>${temiz(i.tur)}. <b>${kapali?"Başvuru kapandı":"Son başvuru"}</b>: ${tarih}.${i.yasMax<99?" En fazla "+temiz(i.yasMax)+" yaş.":""}${i.kpssYil?.length?" Geçerli KPSS: "+temiz(i.kpssYil.join(", "))+".":""}</p>${i.arsiv?"<p><b>Arşiv / Doğrulanamadı</b></p>":""}${i.eksik?.length?"<p><b>Eksik bilgi: "+i.eksik.join(", ")+"</b></p>":""}<p>${temiz(i.ozet)}</p>
+  $("hd").innerHTML=`<button class="btn" id="asagi" type="button">⬇ Başvuru bölümüne in</button><article data-id="${temiz(i.id)}"><h3>${temiz(i.kurum)}</h3>${i.baslik?'<p class="bas">'+temiz(i.baslik)+"</p>":""}${i.islenmedi?'<p class="kontrol">Bu ilanın şartları henüz uygulamaya işlenmedi, bu yüzden uygunluk işareti gösterilmez. Aşağıdaki şart metnini ve resmi ilanı oku.</p>':""}<p>${temiz(i.tur)}. <b>${kapali?"Başvuru kapandı":"Son başvuru"}</b>: ${tarih}.${i.yasMax<99?" En fazla "+temiz(i.yasMax)+" yaş.":""}${i.kpssYil?.length?" Geçerli KPSS: "+temiz(i.kpssYil.join(", "))+".":""}</p>${i.arsiv?"<p><b>Arşiv / Doğrulanamadı</b></p>":""}${i.eksik?.length?"<p><b>Eksik bilgi: "+i.eksik.join(", ")+"</b></p>":""}<p>${temiz(i.ozet)}</p>
 ${adaylar.length>1?`<label for="dkim">Hangi aday için?</label><select id="dkim">${adaylar.map((x,n)=>`<option value="${n}"${n===dsec?" selected":""}>${temiz(isim(x,n))}</option>`).join("")}</select>`:""}
-<h3>Kadrolar</h3><div class="tablo"><table><tr><th>Pozisyon</th><th>Öğrenim</th><th>KPSS</th><th>Kişi</th></tr>${i.pozisyonlar.map(q=>{const u=a&&uyar(i,q,a);return `<tr${u?' class="uy"':""}><td>${u?"✓ ":""}${temiz(q.ad)}${u&&dalBelirsiz(q,a)?"<br><small>Dalını ilandan kontrol et</small>":""}</td><td>${sinif[q.d]||"Şartsız"}</td><td>${q.p||"Yok"}</td><td>${temiz(q.n||"-")}</td></tr>`}).join("")}</table></div>${a?"<p>✓ işaretliler profiline uyuyor. Şartları yine de oku.</p>":""}
-<details><summary>Pozisyon şartları ve “Başvurdum”</summary>${i.pozisyonlar.map(q=>`<p><b>${temiz(q.ad)}</b><br>${q.b.length?"Bölüm: "+temiz(q.b.join(", "))+". ":""}${q.ek?"Ayrıca: "+temiz(q.ek)+". ":""}${sartlar(q)}İl: ${temiz(yer(i,q).join(", "))}.<br><button class="mini" data-poz="${temiz(q.ad)}">${a?.bas?.[i.id]?.poz===q.ad?"✓ Başvurdum":"Başvurdum"}</button></p>`).join("")}</details>
-${(i.detay||[]).map(x=>`<h3>${temiz(x[0])}</h3><ul>${x[1].map(m=>`<li>${temiz(m)}</li>`).join("")}</ul>`).join("")||"<p>Bu ilana henüz detay metni eklenmedi.</p>"}
+<h3>Kadrolar</h3>${i.islenmedi?(kadro.length?`<div class="tablo"><table><tr><th>Pozisyon</th><th>İl</th><th>Kişi</th></tr>${kadro.map(q=>`<tr><td>${temiz(q.ad)}</td><td>${temiz(yer(i,q).join(", ")||"Tüm Türkiye")}</td><td>${temiz(q.n||"-")}</td></tr>`).join("")}</table></div>`:"<p>Kadro bilgisi resmi ilanda.</p>"):`<div class="tablo"><table><tr><th>Pozisyon</th><th>Öğrenim</th><th>KPSS</th><th>Kişi</th></tr>${i.pozisyonlar.map(q=>{const u=a&&uyar(i,q,a);return `<tr${u?' class="uy"':""}><td>${u?"✓ ":""}${temiz(q.ad)}${u&&dalBelirsiz(q,a)?"<br><small>Dalını ilandan kontrol et</small>":""}</td><td>${sinif[q.d]||"Şartsız"}</td><td>${q.p||"Yok"}</td><td>${temiz(q.n||"-")}</td></tr>`}).join("")}</table></div>${a?"<p>✓ işaretliler profiline uyuyor. Şartları yine de oku.</p>":""}`}
+<details><summary>${i.islenmedi?"Kadro şartları (resmi metin)":"Pozisyon şartları"} ve “Başvurdum”</summary>${i.pozisyonlar.map(q=>`<p><b>${temiz(q.ad)}</b><br>${q.b.length?"Bölüm: "+temiz(q.b.join(", "))+". ":""}${q.ek?(i.islenmedi?"Aranan nitelikler:<br>"+satir(q.ek)+"<br>":"Ayrıca: "+satir(q.ek)+". "):""}${sartlar(q)}İl: ${temiz(yer(i,q).join(", ")||"Tüm Türkiye")}.<br><button class="mini" data-poz="${temiz(q.ad)}">${a?.bas?.[i.id]?.poz===q.ad?"✓ Başvurdum":"Başvurdum"}</button></p>`).join("")}</details>
+${(i.detay||[]).map(x=>`<h3>${temiz(x[0])}</h3><ul>${x[1].map(m=>`<li>${satir(m)}</li>`).join("")}</ul>`).join("")||"<p>Bu ilana henüz detay metni eklenmedi.</p>"}
 ${i.kontrol?`<p>Son kontrol: ${temiz(i.kontrol)}. Geçerli olan resmi ilandır.</p>`:""}
 <div id="alt">${i.link?dis(i.link,"Başvuru sayfasına git").replace("<a ",'<a class="btn tum" '):"<p>Kaynak bağlantısı eksik.</p>"}
 <p>${kapali||i.son[0]==="9"?"":ics(i.son,"Son başvuru: "+i.kurum)}${kaynak(i.kaynak||i.link)}<br>${paylas(i.kurum+" ilanı, son başvuru "+tarih,s,i.link,"Paylaş")}${https(i.pdf)?" | "+dis(i.pdf,"İlan PDF’i"):""}</p>
@@ -331,9 +339,9 @@ function temizle(v){
     if(!x||typeof x!=="object")continue;
     const poz=(Array.isArray(x.pozisyonlar)?x.pozisyonlar:[]).filter(Boolean).map(q=>({...q,ad:q.ad||"Pozisyon bilgisi eksik",d:q.d||"",p:+q.p||0,b:Array.isArray(q.b)?q.b:[],il:ilNorm(q.il)}));
     const eksik=[!x.baslik&&!poz.length&&"başlık",!x.kurum&&"kurum",!gecerli(x.son)&&"son tarih",!/^https:\/\//.test(x.link)&&"kaynak"].filter(Boolean);
-    const anahtar=ozetle([x.kurum,x.son,x.il,...poz.map(q=>q.ad+(q.il||""))].join("|").toLocaleLowerCase("tr"));
+    const anahtar=ozetle([x.kurum,x.baslik,x.son,x.il,...poz.map(q=>q.ad+(q.il||""))].join("|").toLocaleLowerCase("tr"));
     if(gor.has(anahtar))continue;gor.add(anahtar);
-    ilanlar.push({...x,id:x.id||ozetle([x.kurum,x.link,...poz.map(q=>q.ad)].join("|")),kurum:x.kurum||x.baslik||"Kurum belirtilmemiş",tur:x.tur||"Memur",son:gecerli(x.son)?x.son:"9999-12-31",link:eksik.includes("kaynak")?"":x.link,yasMax:+x.yasMax||99,il:ilNorm(x.il),pozisyonlar:poz.length?poz:[{ad:"Pozisyon bilgisi eksik",d:"",p:0,b:[]}],eksik,source_type:x.source_type||"elle",last_seen:bugunStr()});
+    ilanlar.push({...x,id:x.id||ozetle([x.kurum,x.link,...poz.map(q=>q.ad)].join("|")),kurum:x.kurum||x.baslik||"Kurum belirtilmemiş",tur:x.tur||"Memur",son:gecerli(x.son)?x.son:"9999-12-31",link:eksik.includes("kaynak")?"":x.link,yasMax:+x.yasMax||99,il:ilNorm(x.il),pozisyonlar:poz.length?poz:[{ad:"Pozisyon bilgisi eksik",d:"",p:0,b:[]}],islenmedi:!!x.islenmedi||!poz.length,eksik,source_type:x.source_type||"elle",last_seen:bugunStr()});
   }
   return{...v,reklamlar:v.reklamlar||[],osym_takvimi:(v.osym_takvimi||[]).filter(x=>x&&x.ad&&gecerli(x.sinav_tarihi)),ilanlar,haberler:(v.haberler||[]).filter(h=>h&&h.baslik).map(h=>({...h,detay:h.detay||""}))};
 }

@@ -1,0 +1,43 @@
+# Kariyer Kapisi'ndaki yeni kamu ilanlarini gunde iki kez www/veri.json'a ekler,
+# degisiklik varsa kaydeder ve siteyi yeniden yayinlar. Senin bilgisayarinin acik olmasi gerekmez.
+# Elle calistirmak icin: GitHub > Actions > "Ilan robotu" > Run workflow
+name: Ilan robotu
+
+on:
+  schedule:
+    - cron: "17 5,14 * * *" # Turkiye saatiyle 08.17 ve 17.17 (GitHub birkac dakika geciktirebilir)
+  workflow_dispatch:
+
+permissions:
+  contents: write # veri.json'u kaydetmek icin
+  actions: write # kayittan sonra "Siteyi yayinla" akisini baslatmak icin
+
+concurrency:
+  group: ilan-robotu
+  cancel-in-progress: false
+
+jobs:
+  topla:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - name: Ilanlari topla
+        id: robot
+        run: |
+          node --version
+          node robot/ilan-robotu.mjs
+      - name: Degisiklik varsa kaydet ve siteyi yayinla
+        if: steps.robot.outputs.degisti == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node -e "JSON.parse(require('fs').readFileSync('www/veri.json','utf8'))"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add www/veri.json
+          git commit -m "Ilan robotu: veri.json guncellendi"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          # Robotun kaydi "Siteyi yayinla" akisini kendiliginden baslatmaz; elle baslatilir
+          gh workflow run site.yml --ref main
