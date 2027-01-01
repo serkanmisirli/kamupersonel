@@ -10,6 +10,7 @@ public class MainActivity extends BridgeActivity {
     protected void onCreate(Bundle savedInstanceState) {
         // Uygulamanin kendi eklentileri, super.onCreate'ten once kaydedilmeli
         registerPlugin(TakvimPlugin.class);
+        registerPlugin(BildirimPlugin.class);
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
     }

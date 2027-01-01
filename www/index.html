@@ -86,6 +86,7 @@ aside{width:min(420px,94%)!important}
 <label for="p" id="pl">KPSS puanı</label><input id="p" type="number" min="0" max="100" step="0.001"><label for="ky">Bu puanın yılı</label><select id="ky"><option value="">Bilmiyorum / yok</option></select><div id="alanp" hidden><p>Alan sınavlarına (A grubu) ya da ÖABT'ye girdiysen o puanları da ekle. İsteğe bağlı; eklemediğin puan türünü isteyen kadro sana uygun sayılmaz.</p><div id="pul"></div><button class="btn" id="pue" type="button">+ Başka puan türü ekle</button></div><label for="yds">YDS / e-YDS puanı</label><input id="yds" type="number" min="0" max="100" step="0.01"><label class="chk"><input type="checkbox" id="ogr"><span>Şu an örgün öğrenciyim</span></label></details><details><summary>Sürücü belgesi (ehliyet)</summary><p>Kartında yazan sınıfların hepsini işaretle. Üst sınıf alt sınıfları da kapsar; örneğin D, B ve D1'i de kapsar, onları ayrıca işaretlemen gerekmez.</p><div id="ehl"></div><p>Sürücülük belgeleri (şoför kadrolarında istenir):</p><div id="src"></div></details><details><summary>Sertifikalar ve deneyim</summary><div id="sert"></div><label for="diger">Diğer sertifikalar</label><input id="diger" ><label for="dy">İş deneyimi (yıl)</label><input id="dy" type="number" min="0"><label for="da">Deneyim alanı</label><input id="da" ></details><details><summary>Tercihlerim</summary><label class="chk"><input type="checkbox" id="ilv"><span>İl tercihim var</span></label><div id="ilk" class="kaydir" hidden></div><label class="chk"><input type="checkbox" id="kv"><span>Kurum tercihim var</span></label><div id="kk" class="kaydir" hidden></div><p>İlan türü:</p><div id="tt"></div></details><p class="kvkk">Bu bilgiler yalnızca bu cihazda saklanır, kimseye gönderilmez.</p><details class="kvkk"><summary>KVKK aydınlatma metni</summary><div id="kvf"></div></details><label class="chk"><input type="checkbox" required id="o"><span>Uygulama resmi kurum değildir. Şartları resmi ilandan kontrol edeceğim.</span></label>
 <button class="btn" id="kay">Kaydet</button><button class="btn" id="vz" type="button">Vazgeç</button>
 </form>
+<div id="bld" hidden><h2>Bildirim</h2><label class="chk"><input type="checkbox" id="bla"> Bana uyan yeni ilan olunca bildir</label><p class="kvkk">Telefon, uygulama kapalıyken de günde bir kez yeni ilanlara bakar; saatini Android belirler. Adaylarından birine uyan yeni ilan varsa günde en fazla bir özet bildirim gelir, 22.00-09.00 arası gelmez. Aday bilgilerin telefondan çıkmaz.</p><p class="kontrol" id="blu" hidden></p></div>
 </aside>
 <section id="sn"><h2>Yaklaşan ÖSYM Sınavları</h2><input id="sara" type="search" placeholder="Sınav ara (KPSS, ALES, YDS...)" aria-label="Sınav ara"><p>2027 takviminde KPSS Ön Lisans ve Ortaöğretim yok. <a href="https://www.osym.gov.tr/Sayfa/SinavTakvimi" target="_blank" rel="noopener noreferrer">ÖSYM'nin resmi takvimi ↗</a></p><div id="sl"></div><button class="btn" id="daha" type="button">Daha fazla göster</button></section>
 <section id="sb"><h2>Başvurduklarım</h2><div id="bl"></div><h2>Kaydettiklerim</h2><div id="fl"></div></section>
@@ -95,8 +96,8 @@ aside{width:min(420px,94%)!important}
 <h4>Veri sorumlusu</h4><p>KPSS İlan Bul uygulamasının geliştiricisi. Uygulamanın üyelik sistemi ve kişisel bilgi tutan bir sunucusu yoktur.</p>
 <h4>Hangi bilgiler</h4><p>Aday formuna kendi isteğinle yazdıkların: ad, doğum tarihi, cinsiyet, boy ve kilo, öğrenim ve bölüm, KPSS ve YDS puanı, ehliyet ve belgeler, deneyim, il, kurum ve ilan türü tercihleri. Ayrıca kaydettiğin ve "Başvurdum" olarak işaretlediğin ilanlar.</p>
 <h4>Amaç ve hukuki sebep</h4><p>Bu bilgiler yalnızca sana uyan ilanları göstermek için, uygulamanın sunduğu ilan eşleştirme hizmetinin yerine getirilmesi amacıyla işlenir (KVKK 5/2-c). Hiçbir alanı doldurmak zorunda değilsin (doğum tarihi hariç; yaş şartı için gerekir). Boy ve kilo sağlıkla ilgili sayılabilecek bilgilerdir; yalnızca boy-kilo şartı olan kadrolar için sorulur, boş bırakabilirsin.</p>
-<h4>Nerede saklanır, kime aktarılır</h4><p>Yalnızca bu cihazda, uygulamanın kendi deposunda saklanır. Bize, GitHub'a, Kariyer Kapısı'na ya da başka bir yere gönderilmez, kimseyle paylaşılmaz, yurt dışına aktarılmaz. Android uygulaması bu bilgileri Google yedeğine de almaz.</p>
-<h4>İnternet bağlantıları</h4><p>Uygulama ilan listesini GitHub Pages üzerinden indirir. Android uygulaması, son tarihi eksik ilanların bilgisini doğrudan Kariyer Kapısı'ndan ister; bu istekte yalnızca ilan numarası gönderilir. Her internet bağlantısında olduğu gibi cihazının IP adresi bu sunuculara ulaşır ve güvenlik için kaydedilebilir; GitHub'ın sunucuları yurt dışındadır. Aday bilgilerin bu isteklere eklenmez.</p>
+<h4>Nerede saklanır, kime aktarılır</h4><p>Yalnızca bu cihazda, uygulamanın kendi deposunda saklanır. Bize, GitHub'a, Kariyer Kapısı'na ya da başka bir yere gönderilmez, kimseyle paylaşılmaz, yurt dışına aktarılmaz. Android uygulaması bu bilgileri Google yedeğine de almaz. Bildirimi açarsan, arka plandaki kontrol için aday bilgilerinin ve açtığın ilanların bir kopyası yine bu telefonda, uygulamanın kendi deposunda tutulur; bildirimi kapatınca bu kopya silinir.</p>
+<h4>İnternet bağlantıları</h4><p>Uygulama ilan listesini GitHub Pages üzerinden indirir. Android uygulaması, son tarihi eksik ilanların bilgisini doğrudan Kariyer Kapısı'ndan ister; bu istekte yalnızca ilan numarası gönderilir. Bildirimi açarsan telefon bunları uygulama kapalıyken de günde bir kez yapar; eşleştirme telefonda yapılır. Her internet bağlantısında olduğu gibi cihazının IP adresi bu sunuculara ulaşır ve güvenlik için kaydedilebilir; GitHub'ın sunucuları yurt dışındadır. Aday bilgilerin bu isteklere eklenmez.</p>
 <h4>Formlar</h4><p>İletişim veya hata bildirim formunu kullanırsan yazdıkların Google Forms üzerinden bize ulaşır ve Google'ın yurt dışındaki sunucularında saklanır. Forma gerekmedikçe kişisel bilgi yazma.</p>
 <h4>Saklama ve silme</h4><p>Bilgiler sen silene kadar cihazında kalır. Bir adayı 👤 panelinden, hepsini "Hakkında ve gizlilik" sayfasındaki silme düğmesiyle silebilirsin. Uygulamayı kaldırınca (sitede tarayıcı verilerini temizleyince) de silinir.</p>
 <h4>Hakların</h4><p>KVKK 11. madde gereği bilgilerinin işlenip işlenmediğini öğrenme, düzeltilmesini ve silinmesini isteme gibi hakların var. Bilgilerin yalnızca senin cihazında olduğu için bunları doğrudan uygulamadan yapabilirsin; bizde senin hakkında kayıt yoktur. Soruların için Destek ol sayfasındaki iletişim formunu kullanabilirsin.</p>
@@ -106,120 +107,15 @@ aside{width:min(420px,94%)!important}
 </main>
 <script src="config.js"></script>
 <script src="kariyerkapisi.js"></script>
+<script src="eslestir.js"></script>
 <script>
 let VERI={"reklamlar":[],"ilanlar":[{"id":"sgb-2026","kurum":"Siber Güvenlik Başkanlığı","tur":"Sözleşmeli","son":"2026-12-25","yasMax":34,"kpssYil":[2026],"link":"https://kariyerkapisi.gov.tr/isealim","not":"2026 KPSS. Yalnız bir pozisyona başvurulur. Teknisyen, güvenlik ve destek pozisyonlarında aktif örgün öğrenci olunmamalı.","pozisyonlar":[{"ad":"Avukat","d":"lisans","p":70,"n":4,"b":["Hukuk"],"ek":"avukatlık ruhsatı","e":""},{"ad":"Mühendis (Elektrik)","d":"lisans","p":70,"n":1,"b":["Elektrik Mühendisliği","Elektrik ve Elektronik Mühendisliği","Elektrik-Elektronik Mühendisliği"],"ek":"","e":""},{"ad":"Mühendis (Makine)","d":"lisans","p":70,"n":1,"b":["Makine Mühendisliği","Makine ve İmalat Mühendisliği","Makine ve Malzeme Mühendisliği"],"ek":"","e":""},{"ad":"Diyetisyen","d":"lisans","p":70,"n":1,"b":["Beslenme ve Diyetetik"],"ek":"","e":""},{"ad":"Büro (Muhasebe)","d":"lisans","p":70,"n":7,"b":["İşletme","İktisat","Maliye","Maliye-Muhasebe"],"ek":"","e":""},{"ad":"Büro (Arşiv)","d":"lisans","p":70,"n":8,"b":["Bilgi ve Belge Yönetimi","Dokümantasyon ve Enformasyon","Arşivcilik","Kütüphanecilik"],"ek":"","e":""},{"ad":"Büro (İnsan Kaynakları)","d":"onlisans","p":70,"n":4,"b":["İnsan Kaynakları","Personel Yönetimi","İnsan Kaynakları Yönetimi"],"ek":"","e":""},{"ad":"Büro (Büro)","d":"onlisans","p":70,"n":7,"b":["Büro Yönetimi","Büro Yönetimi ve Sekreterlik","Büro Yönetimi ve Yönetici Asistanlığı","Sekreterlik","Ofis Teknolojileri ve Yönetimi","Büro Hizmetleri ve Yönetici Asistanlığı","Büro Hizmetleri ve Sekreterlik"],"ek":"","e":""},{"ad":"Büro (Muhasebe, önlisans)","d":"onlisans","p":70,"n":10,"b":["Muhasebe","Bilgisayar Destekli Muhasebe","Bilgisayarlı Muhasebe ve Vergi Uygulamaları","Muhasebe ve Vergi Uygulamaları","İşletme-Muhasebe"],"ek":"","e":""},{"ad":"Büro (Halkla İlişkiler)","d":"onlisans","p":70,"n":3,"b":["Halkla İlişkiler","Halkla İlişkiler ve Reklamcılık","Halkla İlişkiler ve Tanıtım","İletişim ve Halkla İlişkiler"],"ek":"","e":""},{"ad":"Büro (Çağrı Merkezi)","d":"onlisans","p":70,"n":3,"b":["Çağrı Merkezi Hizmetleri"],"ek":"","e":""},{"ad":"Büro (Depo)","d":"onlisans","p":70,"n":1,"b":["Lojistik Yönetimi"],"ek":"","e":""},{"ad":"Teknisyen (İklimlendirme)","d":"lise","p":60,"n":3,"b":["Tesisat: diğer dallar","Tesisat: Yapı Tesisat Sistemleri","Tesisat: Isıtma ve Sıhhi Tesisat"],"ek":"","e":"","ao":1},{"ad":"Teknisyen (Sıhhi Tesisat)","d":"lise","p":60,"n":1,"b":["Tesisat: Yapı Tesisat Sistemleri","Tesisat: Isıtma ve Sıhhi Tesisat"],"ek":"","e":"","ao":1},{"ad":"Teknisyen (Marangoz)","d":"lise","p":60,"n":2,"b":["Ahşap Teknolojisi"],"ek":"","e":"","ao":1},{"ad":"Teknisyen (Kaynak)","d":"lise","p":60,"n":2,"b":["Metal: Kaynakçılık","Metal: Metal Doğrama","Metal: Metal Levha İşlemeciliği","Metal: Sac İşleri"],"ek":"","e":"","ao":1},{"ad":"Teknisyen (Görüntü ve Ses)","d":"lise","p":60,"n":2,"b":["Elektrik-Elektronik: Otomasyon Sistemleri","Elektrik-Elektronik: Görüntü ve Ses Sistemleri","Elektrik-Elektronik: Haberleşme Sistemleri","Elektrik-Elektronik: Elektronik ve Haberleşme","Elektrik-Elektronik: Güvenlik Sistemleri"],"ek":"","e":"","ao":1},{"ad":"Teknisyen (Kuvvetli Akım)","d":"lise","p":60,"n":1,"b":["Elektrik-Elektronik: Yüksek Gerilim Sistemleri","Elektrik-Elektronik: Elektrik Tesisatları ve Dağıtımı","Elektrik-Elektronik: Elektrik Tesisatları ve Pano Montörlüğü"],"ek":"","e":"","ao":1},{"ad":"Teknisyen (Elektrik)","d":"lise","p":60,"n":3,"b":["Elektrik-Elektronik: Büro Makinaları Teknik Servisi","Elektrik-Elektronik: Elektrikli Cihazlar Teknik Servisi","Elektrik-Elektronik: Elektrikli Ev Aletleri Teknik Servisi","Elektrik-Elektronik: Endüstriyel Bakım Onarım"],"ek":"","e":"","il":["Ankara","İstanbul"],"ao":1},{"ad":"Teknisyen (Sıva-Boya)","d":"lise","p":60,"n":2,"b":["İnşaat: Yapı Duvarcılığı","İnşaat: Yapı Dekorasyonculuğu","İnşaat: Yapı Yüzey Kaplama ve Yalıtım","İnşaat: Yapı Yüzey Kaplama"],"ek":"","e":"","ao":1},{"ad":"Teknisyen (Fayansçı)","d":"lise","p":60,"n":2,"b":["İnşaat: Beton, Çimento ve Zemin Teknolojisi","İnşaat: Yapı Yüzey Kaplamacılığı","İnşaat: Yapı Yüzey Kaplama ve Yalıtım"],"ek":"","e":"","ao":1},{"ad":"Teknisyen (Doğrama ve Montaj)","d":"lise","p":60,"n":2,"b":["İnşaat: Yapı İç Mekan Dekorasyonu","İnşaat: Cephe Sistemleri ve PVC Doğrama","İnşaat: PVC Doğrama İmalat ve Montajcılığı"],"ek":"","e":"","ao":1},{"ad":"Teknisyen (Bilgisayar)","d":"lise","p":60,"n":3,"b":["Bilişim Teknolojileri"],"ek":"","e":"","il":["Ankara","İstanbul"],"ao":1},{"ad":"Güvenlik I. Grup","d":"onlisans","p":60,"n":2,"b":[],"ek":"kadın adaylar, en az 163 cm, boy-kilo şartı, silahlı özel güvenlik kimliği, sağlık raporu","e":"","ao":1,"c":"K","boy":163,"kgFark":15,"s":"Silahlı güvenlik kimliği"},{"ad":"Güvenlik II. Grup","d":"onlisans","p":60,"n":15,"b":[],"ek":"erkek adaylar, en az 175 cm, boy-kilo şartı, silahlı özel güvenlik kimliği, sağlık raporu","e":"","ao":1,"c":"E","boy":175,"kgFark":15,"s":"Silahlı güvenlik kimliği"},{"ad":"Güvenlik III. Grup","d":"lise","p":60,"n":4,"b":[],"ek":"kadın adaylar, en az 163 cm, boy-kilo şartı, silahlı özel güvenlik kimliği, sağlık raporu","e":"","ao":1,"c":"K","boy":163,"kgFark":15,"s":"Silahlı güvenlik kimliği"},{"ad":"Güvenlik IV. Grup","d":"lise","p":60,"n":39,"b":[],"ek":"erkek adaylar, en az 175 cm, boy-kilo şartı, silahlı özel güvenlik kimliği, sağlık raporu","e":"","ao":1,"c":"E","boy":175,"kgFark":15,"s":"Silahlı güvenlik kimliği"},{"ad":"Şoför","d":"lise","p":60,"n":20,"b":[],"ek":"en az B ehliyet; atanırsa sağlık ve psikoteknik raporu","e":"B","ao":1},{"ad":"Temizlik","d":"lise","p":60,"n":98,"b":[],"ek":"atanırsa sağlık raporu, vardiyalı çalışma","e":"","il":["Ankara","İstanbul"],"ao":1},{"ad":"Aşçı","d":"lise","p":60,"n":4,"b":[],"ek":"aşçılık diploması veya belgesi, en az 2 yıl deneyim","e":"","ao":1,"s":"Aşçılık diploması veya belgesi","dy":2}],"il":["Ankara"],"kontrol":"29.12.2026","ozet":"Ankara merkez ve İstanbul İl Temsilciliği için 255 sözleşmeli (4/B) personel. KPSS sırasına göre kontenjanın 3 katı aday sınava çağrılacak.","detay":[["Genel şartlar",["T.C. vatandaşı olmak ve 657 sayılı Kanun’un 48. maddesindeki şartları taşımak","18 yaşını tamamlamış, 35 yaşını doldurmamış olmak","Emekli veya malullük aylığı almamak (dul ve yetim aylığı hariç)","Kamu görevinden çıkarılmamış olmak","Sağlık engeli olmamak, 24 saat vardiyalı çalışabilmek","Güvenlik soruşturmasından engel çıkmaması","Daha önce 4/B’li çalışanlar için ek şartlar var; resmi metne bak"]],["Başvuru",["14-25 Aralık 2026, e-Devlet veya Kariyer Kapısı","Posta veya elden başvuru yok","Yalnızca bir pozisyon seçilebiliyor"]],["İstenen belgeler",["Mezuniyet belgesi (sisteme otomatik gelmezse), yurt dışı mezunlarına denklik","Güvenlik: silahlı özel güvenlik kimliği ve sağlık kurulu raporu (özel hastane raporu geçersiz)","Şoför: en az B ehliyet","Aşçı: aşçılık diploması veya belgesi ve 2 yıl deneyim belgesi","4/B’den ayrılanlar: bir yıllık beklemenin dolduğunu gösteren hizmet belgesi"]],["Sınav ve yerleştirme",["Sözlü sınav Ankara’da; güvenlik, şoför ve aşçıya ayrıca uygulamalı","Başarı için en az 70 puan","Kontenjan kadar asıl, bir o kadar yedek","İtiraz: 3 iş günü içinde ıslak imzalı dilekçe"]]]}],"haberler":[{"id":"sgb","baslik":"Siber Güvenlik Başkanlığı 255 sözleşmeli personel alacak","ozet":"Başvurular 25 Aralık'ta kapandı.","detay":"Alımın 98'i temizlik, 60'ı koruma ve güvenlik, 23'ü teknisyen kadrosu. Avukat, mühendis, diyetisyen, büro personeli, şoför ve aşçı da alınacak.\nBaşvurular 14-25 Aralık 2026 arasında Kariyer Kapısı üzerinden yapıldı ve kapandı.\nKPSS puan sırasına göre kontenjanın 3 katı aday sınava çağrılacak. Sınavlar Ankara'da, başarı için en az 70 puan gerekiyor.","link":"https://kariyerkapisi.gov.tr/isealim","ilan":"sgb-2026"}],"osym_takvimi":[{"ad":"e-YDS 2027/1 İngilizce","sinav_tarihi":"2027-01-16","basvuru_baslangic":"2027-01-04","basvuru_bitis":"2027-01-07","gec_basvuru":"","kaynak":"https://www.osym.gov.tr/SinavGrubu/Index/7"},{"ad":"e-YDS 2027/2 İngilizce","sinav_tarihi":"2027-02-06","basvuru_baslangic":"2027-01-20","basvuru_bitis":"2027-01-28","gec_basvuru":"","kaynak":"https://www.osym.gov.tr/SinavGrubu/Index/7"},{"ad":"MEB-EKYS (okul yöneticiliği)","sinav_tarihi":"2027-02-21","basvuru_baslangic":"2027-01-06","basvuru_bitis":"2027-01-13","gec_basvuru":"2027-01-20","kaynak":"https://www.osym.gov.tr/SinavGrubu/Index/25"},{"ad":"Gelir Uzman Yardımcılığı (ön başvuru 13-20 Ocak)","sinav_tarihi":"2027-02-27","basvuru_baslangic":"2027-01-29","basvuru_bitis":"2027-02-03","gec_basvuru":"2027-02-08","kaynak":"https://www.osym.gov.tr/SinavGrubu/Index/37"},{"ad":"YÖKDİL/1","sinav_tarihi":"2027-02-28","basvuru_baslangic":"2027-01-12","basvuru_bitis":"2027-01-20","gec_basvuru":"2027-01-28","kaynak":"https://www.osym.gov.tr/SinavGrubu/Index/12"},{"ad":"MSÜ","sinav_tarihi":"2027-03-20","basvuru_baslangic":"2027-01-13","basvuru_bitis":"2027-02-10","gec_basvuru":"2027-02-16","kaynak":"https://www.osym.gov.tr/SinavGrubu/Index/27"},{"ad":"TUS 1. Dönem","sinav_tarihi":"2027-03-27","basvuru_baslangic":"2027-02-02","basvuru_bitis":"2027-02-10","gec_basvuru":"2027-02-17","kaynak":"https://www.osym.gov.tr/SinavGrubu/Index/6"},{"ad":"YDS/1","sinav_tarihi":"2027-03-28","basvuru_baslangic":"2027-02-03","basvuru_bitis":"2027-02-11","gec_basvuru":"2027-02-18","kaynak":"https://www.osym.gov.tr/SinavGrubu/Index/7"},{"ad":"DİB-MBSTS (Diyanet)","sinav_tarihi":"2027-04-04","basvuru_baslangic":"2027-02-09","basvuru_bitis":"2027-02-17","gec_basvuru":"2027-02-25","kaynak":"https://www.osym.gov.tr/SinavGrubu/Index/47"},{"ad":"e-YDS 2027/3 İspanyolca, İtalyanca","sinav_tarihi":"2027-04-17","basvuru_baslangic":"2027-02-04","basvuru_bitis":"2027-04-08","gec_basvuru":"","kaynak":"https://www.osym.gov.tr/SinavGrubu/Index/7"},{"ad":"ALES/1","sinav_tarihi":"2027-04-18","basvuru_baslangic":"2027-02-24","basvuru_bitis":"2027-03-04","gec_basvuru":"2027-03-17","kaynak":"https://www.osym.gov.tr/SinavGrubu/Index/5"},{"ad":"e-YDS 2027/4 İngilizce","sinav_tarihi":"2027-04-24","basvuru_baslangic":"2027-04-07","basvuru_bitis":"2027-04-14","gec_basvuru":"","kaynak":"https://www.osym.gov.tr/SinavGrubu/Index/7"},{"ad":"Hukuk Mesleklerine Giriş (HMGS/1)","sinav_tarihi":"2027-04-25","basvuru_baslangic":"2027-03-05","basvuru_bitis":"2027-03-17","gec_basvuru":"2027-03-24","kaynak":"https://www.osym.gov.tr/SinavGrubu/Index/19"},{"ad":"Tıpta Yan Dal (YDUS)","sinav_tarihi":"2027-05-02","basvuru_baslangic":"2027-03-17","basvuru_bitis":"2027-03-25","gec_basvuru":"2027-04-01","kaynak":"https://www.osym.gov.tr/SinavGrubu/Index/10"},{"ad":"e-YDS 2027/5 Farsça, Yunanca, Bulgarca","sinav_tarihi":"2027-05-02","basvuru_baslangic":"2027-02-04","basvuru_bitis":"2027-04-21","gec_basvuru":"","kaynak":"https://www.osym.gov.tr/SinavGrubu/Index/7"},{"ad":"MEB-AGS (öğretmenlik)","sinav_tarihi":"2027-05-08","basvuru_baslangic":"2027-03-19","basvuru_bitis":"2027-03-29","gec_basvuru":"2027-04-06","kaynak":"https://www.osym.gov.tr/SinavGrubu/Index/15"},{"ad":"MEB-AGS Alan Bilgisi (ÖABT)","sinav_tarihi":"2027-05-09","basvuru_baslangic":"2027-03-19","basvuru_bitis":"2027-03-29","gec_basvuru":"2027-04-06","kaynak":"https://www.osym.gov.tr/SinavGrubu/Index/57"},{"ad":"e-YÖKDİL Sosyal","sinav_tarihi":"2027-05-29","basvuru_baslangic":"2027-05-04","basvuru_bitis":"2027-05-12","gec_basvuru":"","kaynak":"https://www.osym.gov.tr/SinavGrubu/Index/12"},{"ad":"e-YÖKDİL Sağlık","sinav_tarihi":"2027-05-30","basvuru_baslangic":"2027-05-04","basvuru_bitis":"2027-05-12","gec_basvuru":"","kaynak":"https://www.osym.gov.tr/SinavGrubu/Index/12"},{"ad":"e-YÖKDİL Fen","sinav_tarihi":"2027-06-05","basvuru_baslangic":"2027-05-04","basvuru_bitis":"2027-05-27","gec_basvuru":"","kaynak":"https://www.osym.gov.tr/SinavGrubu/Index/12"},{"ad":"YKS TYT","sinav_tarihi":"2027-06-19","basvuru_baslangic":"2027-02-04","basvuru_bitis":"2027-03-02","gec_basvuru":"2027-03-16","kaynak":"https://www.osym.gov.tr/SinavGrubu/Index/2"},{"ad":"YKS AYT ve YDT","sinav_tarihi":"2027-06-20","basvuru_baslangic":"2027-02-04","basvuru_bitis":"2027-03-02","gec_basvuru":"2027-03-16","kaynak":"https://www.osym.gov.tr/SinavGrubu/Index/2"},{"ad":"e-YDS 2027/6 İngilizce","sinav_tarihi":"2027-06-26","basvuru_baslangic":"2027-06-09","basvuru_bitis":"2027-06-17","gec_basvuru":"","kaynak":"https://www.osym.gov.tr/SinavGrubu/Index/7"},{"ad":"e-YDS 2027/7 Arapça, Rusça","sinav_tarihi":"2027-07-03","basvuru_baslangic":"2027-06-15","basvuru_bitis":"2027-06-24","gec_basvuru":"","kaynak":"https://www.osym.gov.tr/SinavGrubu/Index/7"},{"ad":"e-YDS 2027/8 Almanca, Fransızca","sinav_tarihi":"2027-07-04","basvuru_baslangic":"2027-06-15","basvuru_bitis":"2027-06-24","gec_basvuru":"","kaynak":"https://www.osym.gov.tr/SinavGrubu/Index/7"},{"ad":"ALES/2","sinav_tarihi":"2027-07-11","basvuru_baslangic":"2027-05-25","basvuru_bitis":"2027-06-02","gec_basvuru":"2027-06-09","kaynak":"https://www.osym.gov.tr/SinavGrubu/Index/5"},{"ad":"DGS (dikey geçiş)","sinav_tarihi":"2027-07-18","basvuru_baslangic":"2027-05-26","basvuru_bitis":"2027-06-03","gec_basvuru":"2027-06-15","kaynak":"https://www.osym.gov.tr/SinavGrubu/Index/8"},{"ad":"ÖZYES (spor özel yetenek)","sinav_tarihi":"2027-07-21","basvuru_baslangic":"2027-06-01","basvuru_bitis":"2027-06-10","gec_basvuru":"2027-06-17","kaynak":"https://www.osym.gov.tr/SinavGrubu/Index/17"},{"ad":"YÖKDİL/2","sinav_tarihi":"2027-07-25","basvuru_baslangic":"2027-06-08","basvuru_bitis":"2027-06-16","gec_basvuru":"2027-06-23","kaynak":"https://www.osym.gov.tr/SinavGrubu/Index/12"},{"ad":"e-YDS 2027/9 İngilizce","sinav_tarihi":"2027-08-21","basvuru_baslangic":"2027-08-04","basvuru_bitis":"2027-08-12","gec_basvuru":"","kaynak":"https://www.osym.gov.tr/SinavGrubu/Index/7"},{"ad":"TUS 2. Dönem","sinav_tarihi":"2027-08-22","basvuru_baslangic":"2027-07-05","basvuru_bitis":"2027-07-13","gec_basvuru":"2027-07-22","kaynak":"https://www.osym.gov.tr/SinavGrubu/Index/6"},{"ad":"KPSS A Grubu (Genel Yetenek-Genel Kültür)","sinav_tarihi":"2027-09-12","basvuru_baslangic":"2027-07-08","basvuru_bitis":"2027-07-19","gec_basvuru":"2027-07-28","kaynak":"https://www.osym.gov.tr/SinavGrubu/Index/3"},{"ad":"KPSS A Grubu Alan Bilgisi (18-19 Eylül)","sinav_tarihi":"2027-09-18","basvuru_baslangic":"2027-07-08","basvuru_bitis":"2027-07-19","gec_basvuru":"2027-07-28","kaynak":"https://www.osym.gov.tr/SinavGrubu/Index/3"},{"ad":"e-YDS 2027/10 İngilizce","sinav_tarihi":"2027-09-25","basvuru_baslangic":"2027-09-08","basvuru_bitis":"2027-09-16","gec_basvuru":"","kaynak":"https://www.osym.gov.tr/SinavGrubu/Index/7"},{"ad":"Hukuk Mesleklerine Giriş (HMGS/2)","sinav_tarihi":"2027-09-26","basvuru_baslangic":"2027-08-10","basvuru_bitis":"2027-08-18","gec_basvuru":"2027-08-25","kaynak":"https://www.osym.gov.tr/SinavGrubu/Index/19"},{"ad":"İdari Yargı Ön Sınavı (İYÖS)","sinav_tarihi":"2027-09-26","basvuru_baslangic":"2027-08-10","basvuru_bitis":"2027-08-18","gec_basvuru":"2027-08-25","kaynak":"https://www.osym.gov.tr/SinavGrubu/Index/18"},{"ad":"e-YDS 2027/11 Farsça, İngilizce","sinav_tarihi":"2027-10-16","basvuru_baslangic":"2027-09-29","basvuru_bitis":"2027-10-07","gec_basvuru":"","kaynak":"https://www.osym.gov.tr/SinavGrubu/Index/7"},{"ad":"Bitki Koruma Bayilik Sınavı (BKUBTS)","sinav_tarihi":"2027-10-17","basvuru_baslangic":"2027-09-01","basvuru_bitis":"2027-09-09","gec_basvuru":"2027-09-16","kaynak":"https://www.osym.gov.tr/SinavGrubu/Index/16"},{"ad":"Diş Hekimliği Uzmanlık (DUS)","sinav_tarihi":"2027-10-24","basvuru_baslangic":"2027-09-07","basvuru_bitis":"2027-09-15","gec_basvuru":"2027-09-23","kaynak":"https://www.osym.gov.tr/SinavGrubu/Index/9"},{"ad":"Eczacılık Uzmanlık (EUS)","sinav_tarihi":"2027-11-06","basvuru_baslangic":"2027-09-22","basvuru_bitis":"2027-09-30","gec_basvuru":"2027-10-07","kaynak":"https://www.osym.gov.tr/SinavGrubu/Index/11"},{"ad":"YDS/2","sinav_tarihi":"2027-11-21","basvuru_baslangic":"2027-10-05","basvuru_bitis":"2027-10-13","gec_basvuru":"2027-10-20","kaynak":"https://www.osym.gov.tr/SinavGrubu/Index/7"},{"ad":"ALES/3","sinav_tarihi":"2027-11-28","basvuru_baslangic":"2027-10-12","basvuru_bitis":"2027-10-20","gec_basvuru":"2027-10-27","kaynak":"https://www.osym.gov.tr/SinavGrubu/Index/5"},{"ad":"e-YDS 2027/12 İngilizce","sinav_tarihi":"2027-12-18","basvuru_baslangic":"2027-12-01","basvuru_bitis":"2027-12-09","gec_basvuru":"","kaynak":"https://www.osym.gov.tr/SinavGrubu/Index/7"}]};
 const $=i=>document.getElementById(i);
 const oku=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
 let adaylar=oku("adaylar")||[],sec=oku("sec")??-1,acikAday=-1,duz=-1;
-const yaz=()=>{try{localStorage.setItem("adaylar",JSON.stringify(adaylar));localStorage.setItem("sec",sec)}catch(e){}};
+const yaz=()=>{try{localStorage.setItem("adaylar",JSON.stringify(adaylar));localStorage.setItem("sec",sec)}catch(e){};window.bldEsitle?.()};
 const temiz=t=>String(t??"").replace(/[&<>"]/g,c=>"&#"+c.charCodeAt(0)+";");
 const isim=(a,n)=>a.ad||"Aday "+(n+1);
-// Ust sinif ehliyet kapsadigi siniflari da surdurur (Karayollari Trafik Yonetmeligi 85. madde)
-const EHL={A1:["M"],A2:["M","A1"],A:["M","A1","A2"],B1:["M"],F:["M"],G:["M"],B:["M","B1","F"],BE:["M","B","B1","F"],
-  C1:["M","B","B1","F"],C1E:["M","B","BE","B1","C1","F"],C:["M","B","B1","C1","F"],CE:["M","B","BE","B1","C","C1","C1E","F"],
-  D1:["M","B","B1","F"],D1E:["M","B","BE","B1","D1","F"],D:["M","B","B1","D1","F"],DE:["M","B","BE","B1","D","D1","D1E","F"]};
-const EHLG=[["Motosiklet",["M","A1","A2","A"]],["Otomobil",["B1","B","BE"]],["Kamyon",["C1","C1E","C","CE"]],["Minibüs ve otobüs",["D1","D1E","D","DE"]],["Traktör (F) ve iş makinesi (G)",["F","G"]]];
-const ehliyetler=u=>[].concat(u.e||[]);
-const ehliyetVar=(u,e)=>{const l=ehliyetler(u),s=new Set(l.flatMap(x=>[x,...(EHL[x]||[])]));
-  // CE ile birlikte D varsa DE, D1, D1E; DE ile birlikte C varsa CE, C1, C1E de surulebilir
-  if(l.includes("CE")&&s.has("D"))["DE","D1","D1E"].forEach(x=>s.add(x));
-  if(l.includes("DE")&&s.has("C"))["CE","C1","C1E"].forEach(x=>s.add(x));
-  return s.has(e)};
-// SRC1 sahibi SRC2'yi, SRC3 sahibi SRC4'u almis sayilir
-const BELGE={"SRC1 belgesi":["SRC2 belgesi"],"SRC3 belgesi":["SRC4 belgesi"]};
-const belgeVar=(u,b)=>(u.s||[]).some(x=>x===b||(BELGE[x]||[]).includes(b));
-// Lisede ilan "Alan: Dal" yazar. Aday yalniz alanini sectiyse alan eslesir, dali kontrol etmesi istenir
-const ayni=(a,b)=>kucuk(a).trim()===kucuk(b).trim();
-const alan=t=>kucuk(t.split(":")[0]).replace(/ teknoloji(si|leri)( ve iklimlendirme)?$/,"").trim();
-const bolumUyar=(b,u)=>ayni(b,u.b)||(u.d==="lise"&&alan(b)===alan(u.b)&&(!u.b.includes(":")||!b.includes(":")));
-const dalBelirsiz=(q,u)=>u.d==="lise"&&q.b.length>0&&!u.b.includes(":")&&!q.b.some(b=>ayni(b,u.b)||!b.includes(":"));
-// Yas, ilanin son basvuru gunundeki tamamlanmis yastir (ilanlar "35 yasini doldurmamis" gibi yazar). Eski kayitlarda dogum tarihi yoksa girilen yas kullanilir
-const yas=(u,t)=>{if(!u.dt)return +u.y||0;const [a,b,c]=u.dt.split("-").map(Number),[x,y,z]=(gecerli(t)&&t[0]!=="9"?t:bugunStr()).split("-").map(Number);return x-a-(y<b||(y===b&&z<c)?1:0)};
-// Bos il listesi tum Turkiye demektir
-const ilUyar=(i,q,il)=>!yer(i,q).length||yer(i,q).some(x=>ayni(x,il));
-// Adayin il, tur ve kurum tercihleri: sartlari islenmemis ilanlarda da kullanilir
-const tercih=(i,q,u)=>(!u.il?.length||u.il.some(x=>ilUyar(i,q,x)))&&(!u.t?.length||u.t.includes(i.tur))&&(!u.k?.length||u.k.includes(i.kurum)||u.k.includes(i.grup));
-// KPSS puan turleri: her ogrenim duzeyinin ana puani. Lisans mezunu alan puanlarini (P1-P48, P121) ayrica ekleyebilir
-const ANA={lise:"P94",onlisans:"P93",lisans:"P3"};
-const PTUR=[...Array.from({length:48},(_,k)=>"P"+(k+1)),"P121"].filter(t=>t!=="P3");
-// Kadronun istedigi puan turu: yazilmamissa kadronun (yoksa adayin) ogrenim duzeyinin ana puani
-const ptur=(q,u)=>q.pt||ANA[q.d]||ANA[u?.d]||"";
-// Adayin bir puan turundeki puani ve yili: ana puan p/ky alanlarinda, digerleri pu listesinde
-const puanAl=(u,t)=>t&&t===ANA[u.d]?{p:+u.p||0,y:u.ky||""}:(u.pu||[]).find(x=>x.t===t)||{p:0,y:""};
-// Puan turu (pt) ya da en az puan (p) yazan kadro KPSS ister; ilanda KPSS yili varsa adayin o puaninin yili listede olmali
-const kpssUyar=(i,q,u)=>{if(!q.p&&!q.pt)return true;const k=puanAl(u,ptur(q,u));return k.p>0&&k.p>=q.p&&(!i.kpssYil?.length||i.kpssYil.map(String).includes(String(k.y)))};
-// Kadroya ozel yas siniri ilaninkinin yerine gecer
-const yasUyar=(i,q,u)=>{const y=yas(u,i.son);return y>=(q.yasMin||18)&&y<=(q.yasMax||i.yasMax)};
-// Boy-kilo: kilo ile boyun 100'den fazlasi arasindaki fark (ornek 170 cm -> 70). Yalniz kadroda kgFark yaziliysa bakilir; kgAlt alt siniri ayri verir
-const boyUyar=(q,u)=>(!q.boy||u.boy>=q.boy)&&(!q.kgFark||(u.boy>0&&u.kg>0&&u.kg-(u.boy-100)<=q.kgFark&&(u.boy-100)-u.kg<=(q.kgAlt||q.kgFark)));
-// Sartlari islenmemis ilan (robotun ekledigi ya da kadrosu girilmemis) hicbir adaya "uygun" sayilmaz; "kontrol et" gosterilir
-const uyar=(i,q,u)=>!i.islenmedi&&(!q.d||q.d===u.d)&&(!q.b.length||q.b.some(b=>bolumUyar(b,u)))&&kpssUyar(i,q,u)&&yasUyar(i,q,u)&&(!q.e||ehliyetVar(u,q.e))&&(!q.c||u.c===q.c)&&boyUyar(q,u)&&(!q.s||belgeVar(u,q.s))&&(!q.dy||u.dy>=q.dy)&&(!q.yds||u.yds>=q.yds)&&(!q.ao||!u.ogr)&&tercih(i,q,u);
-// ---- Otomatik okunan sartlar (robot ilanlari) ----
-// Sartlari elle islenmemis ilanda kadronun resmi metni kariyerkapisi.js ile okunur. Okuma hatali olabilir:
-// ilan yalnizca acikca okunan bir sarta uymayinca elenir (ogrenim, puan, yas, cinsiyet...), emin olunamayan hicbir sey gizlenmez.
-const OTO=new WeakMap(),GENEL=new WeakMap();
-const otoAl=(i,q)=>{
-  if(!i.islenmedi||!window.KK?.sartOku||q.ad==="Pozisyon bilgisi eksik")return null;
-  let o=OTO.get(q);if(o)return o;
-  if(!GENEL.has(i))GENEL.set(i,{g:KK.genelMetin(i),b:KK.basTarih(i)});
-  o=KK.sartOku(q,GENEL.get(i).g);OTO.set(q,o);return o;
-};
-const yazi=t=>kucuk(t).replace(/[-–/]/g," ").replace(/[^a-zçğıöşü0-9 ]/g," ").replace(/\s+/g," ").trim();
-const gecer=(m,t)=>!!t&&(" "+m+" ").includes(" "+t+" ");
-// Adayin bolumu kadronun adinda ya da metninde geciyor mu. Lisede "Alan: Dal": metin dal sayiyorsa dal da tutmali
-function bolumMetinde(q,u){
-  if(!u.b||u.b==="Genel / diğer")return false;
-  const m=yazi(q.ad+" "+(q.ek||""));
-  if(u.d!=="lise")return gecer(m,yazi(u.b));
-  const [a,d]=u.b.split(":"),al=yazi(alan(a));
-  if(!gecer(m,al)&&!gecer(m,yazi(a)))return false;
-  return !/ dal(ı|ın|ından|lar|ları|larının|larından) /.test(" "+m+" ")||/alanı ve dallar|tüm dal|herhangi bir dal/.test(m)||(!!d&&gecer(m,yazi(d)));
-}
-function otoYas(i,o,u){
-  if(u.dt&&(o.dogSonra||o.dogOnce))return(!o.dogSonra||u.dt>=o.dogSonra)&&(!o.dogOnce||u.dt<=o.dogOnce);
-  if(!o.yasMax&&!o.yasMin)return undefined;
-  // Yas hangi gune gore sayiliyorsa o gun; belli degilse basvuru suresinin en erken ve en gec gunu
-  const son=gecerli(i.son)&&i.son[0]!=="9"?i.son:bugunStr(),bas=GENEL.get(i)?.b||son,r=o.yasRef;
-  const erken=r==="son"?son:r==="ilk"||r==="bas"?bas:bas.slice(0,4)+"-01-01",gec=r==="son"?son:r==="ilk"?bas:r==="bas"?son:null;
-  const y1=yas(u,erken),y2=gec?yas(u,gec):null;
-  if(o.yasMax&&y1>o.yasMax)return false;
-  if(o.yasMin&&gec&&y2<o.yasMin)return false;
-  if(!gec||(o.yasMax&&y2>o.yasMax)||(o.yasMin&&y1<o.yasMin))return null;
-  return true;
-}
-// Sonuc: s = "uygun" (okunan her sart uyuyor), "uymaz" (en az bir sarta acikca uymuyor), "kontrol"; n = nedenler
-function otoDurum(i,q,u){
-  const o=otoAl(i,q);if(!o)return{s:"kontrol",n:[]};
-  const r=[],ek=(v,t)=>r.push([v,t]);
-  ek(o.d?o.d===u.d:null,o.d?sinif[o.d]+" mezunu":"öğrenim şartı");
-  if(o.kpss){
-    const tl=o.pt||[],k=tl.map(t=>puanAl(u,t)).filter(x=>x.p>0),iyi=k.filter(x=>!o.p||x.p>=o.p);
-    let v=!tl.length||!k.length?null:!iyi.length?false:!o.yil?.length||iyi.some(x=>o.yil.includes(+x.y))?true:iyi.some(x=>!x.y)?null:false;
-    if(o.kpssSecmeli&&v===false)v=null;
-    ek(v,"KPSS "+(tl.length?tl.slice(0,4).join("/")+(tl.length>4?"…":""):"puanı")+(o.p?" en az "+o.p:"")+(o.yil?.length?" ("+o.yil.join(" veya ")+")":"")+(v===null&&tl.length&&!k.length?", bu puan türün profilinde yok":""));
-  }
-  const y=otoYas(i,o,u);if(y!==undefined)ek(y,o.dogSonra||o.dogOnce?[o.dogSonra&&o.dogSonra.split("-").reverse().join(".")+" ve sonrası",o.dogOnce&&o.dogOnce.split("-").reverse().join(".")+" ve öncesi"].filter(Boolean).join(", ")+" doğumlu":[o.yasMin&&"en az "+o.yasMin,o.yasMax&&"en fazla "+o.yasMax].filter(Boolean).join(", ")+" yaş");
-  if(o.c)ek(u.c?u.c===o.c:false,o.c==="K"?"yalnız kadın adaylar":"yalnız erkek adaylar");
-  const el=o.e?[o.e]:o.eVeya||o.eHep;
-  if(el){const var_=o.eHep?el.every(e=>ehliyetVar(u,e)):el.some(e=>ehliyetVar(u,e));ek(var_?true:ehliyetler(u).length?false:null,el.join(o.eHep?" ve ":" veya ")+" sınıfı ehliyet")}
-  else if(o.eCok)ek(null,"ehliyet şartı");
-  if(o.eSure)ek(null,"ehliyetin alınma tarihi şartı");
-  for(const b of o.belge||[])ek(belgeVar(u,b)?true:null,b);
-  if(o.dy)ek(u.dy>0&&u.dy<o.dy?false:null,"en az "+o.dy+" yıl deneyim");
-  else if(o.tecrube)ek(null,"deneyim şartı");
-  if(o.yds)ek(o.yds>1&&u.yds>0&&u.yds<o.yds?false:null,"yabancı dil"+(o.yds>1?" en az "+o.yds:"")+" şartı");
-  if(o.belgeDiger)ek(null,"belge/sertifika şartı");
-  if(o.ao&&u.ogr)ek(false,"örgün öğrenci olmamak");
-  if(o.boy)ek(u.boy?u.boy>=o.boy:null,"en az "+o.boy+" cm boy");
-  if(o.kilo)ek(null,"boy-kilo şartı");
-  ek(o.bolum==="yok"||o.bolum==="her"||bolumMetinde(q,u)||null,"bölüm şartı");
-  const f=v=>r.filter(x=>x[0]===v).map(x=>x[1]);
-  if(f(false).length)return{s:"uymaz",n:f(false)};
-  return o.d&&r.every(x=>x[0]===true)?{s:"uygun",n:[]}:{s:"kontrol",n:f(null)};
-}
-// Ilanin aday icin en iyi durumu: uyan > uygun > kontrol > uymaz (kadrolardan en iyisi)
-const SIRA={uyan:0,uygun:1,kontrol:2,uymaz:3};
-const ilanDurum=(i,u)=>i.pozisyonlar.map(q=>durum(i,q,u)).sort((a,b)=>SIRA[a]-SIRA[b])[0]||"uymaz";
 // Kart uzerindeki not: robot ilaninda okunan sartlara gore
 function kontrolNot(i,u,poz){
   if(!poz.some(q=>otoAl(i,q)))return'<p class="kontrol">Şartlar henüz işlenmedi. Sana uyup uymadığını ilandan kontrol et.</p>';
@@ -231,8 +127,6 @@ function kontrolNot(i,u,poz){
   n=n.slice(0,3);
   return'<p class="kontrol">Şartlar otomatik okundu'+(n.length?"; şunları ilandan kontrol et: "+temiz(n.join(", ")):". Resmi ilandan kontrol et")+".</p>";
 }
-// Adayin bu kadroya gore durumu: elle islenmis ilanda uyar(), robot ilaninda otomatik okuma
-const durum=(i,q,u)=>!i.islenmedi?(uyar(i,q,u)?"uyan":"uymaz"):!tercih(i,q,u)?"uymaz":otoDurum(i,q,u).s;
 // Okunan sartlarin kisa yazisi (ilan detayinda)
 function otoYaz(i,q){
   const o=otoAl(i,q);if(!o)return"";
@@ -251,9 +145,7 @@ const site=()=>(https(CONFIG.siteUrl)||(location.protocol==="https:"&&location.h
 const paylas=(metin,s,resmi,ad)=>{const l=site()?site()+"#"+s:https(resmi);return dis("https://wa.me/?text="+encodeURIComponent(metin+(l?": "+l:"")),ad)};
 const gun=(t,n)=>new Date(Date.parse(t)+n*864e5).toISOString().slice(0,10).replaceAll("-","");
 let gorulen=oku("gorulen")||[];
-const yer=(i,q)=>q.il||i.il||[];
 const meslek=q=>q.ad.replace(/ \(.*| [IV]+\. Grup/,"");
-const kucuk=t=>t.toLocaleLowerCase("tr");
 const suz=(i,q)=>(!$("fi").value||ilUyar(i,q,$("fi").value))&&(!$("fm").value||meslek(q)===$("fm").value)&&kucuk(i.kurum+" "+(i.baslik||"")+" "+q.ad+" "+q.b.join(" ")).includes(kucuk($("ara").value.trim()));
 function doldur(){
   for(const [id,d] of [["fi",IL.split(" ")],["fm",VERI.ilanlar.filter(i=>!i.islenmedi).flatMap(i=>i.pozisyonlar.map(meslek))],["fk",[...KURUM,...VERI.ilanlar.map(i=>i.kurum)]]])
@@ -283,7 +175,7 @@ document.addEventListener("toggle",e=>{
   k.querySelector(".yeni")?.remove();
 },true);
 function yeniler(){
-  const b=new Date().toLocaleDateString("sv-SE"),a=adaylar[sec]||adaylar[0],g=i=>gorulen.includes(i.id);
+  const b=bugunStr(),a=adaylar[sec]||adaylar[0],g=i=>gorulen.includes(i.id);
   $("hos").textContent=a?.ad?"Hoş geldin "+a.ad+"!":"Hoş geldiniz!";
   const acik=VERI.ilanlar.filter(i=>i.son>=b&&!i.arsiv),en=i=>a?ilanDurum(i,a):"",say=s=>acik.filter(i=>en(i)===s).length,ou=acik.filter(i=>i.islenmedi&&en(i)==="uygun").length;
   $("ozet").textContent=a?"Profiline uyan "+(say("uyan")+ou)+" açık ilan var."+(ou?" "+ou+" tanesinin şartları otomatik okundu, resmi ilandan teyit et.":"")+(say("kontrol")?" "+say("kontrol")+" ilanın şartlarını ayrıca kontrol et.":""):"";
@@ -291,7 +183,7 @@ function yeniler(){
 }
 function ilanlar(){
   yeniler();
-  const u=adaylar[sec],bugun=new Date().toLocaleDateString("sv-SE");
+  const u=adaylar[sec],bugun=bugunStr();
   $("kim").replaceChildren(new Option("Tümü",-1),...adaylar.map((a,n)=>new Option(isim(a,n),n)));
   $("kim").value=u?sec:-1;
   const kapali=i=>i.son<bugun||!!i.arsiv;
@@ -376,7 +268,6 @@ function sayfa(){
   if(d)(s.startsWith("ilan-")?ilanDetay:detay)(s);else{haber(s==="ana"?3:999);basvurular();if(!donus||!$("yl").innerHTML)ilanlar()}
   reklam();menu(false);scrollTo(0,donus?konum[s]||0:0);onceki=s;
 }
-const IL="Adana Adıyaman Afyonkarahisar Ağrı Aksaray Amasya Ankara Antalya Ardahan Artvin Aydın Balıkesir Bartın Batman Bayburt Bilecik Bingöl Bitlis Bolu Burdur Bursa Çanakkale Çankırı Çorum Denizli Diyarbakır Düzce Edirne Elazığ Erzincan Erzurum Eskişehir Gaziantep Giresun Gümüşhane Hakkari Hatay Iğdır Isparta İstanbul İzmir Kahramanmaraş Karabük Karaman Kars Kastamonu Kayseri Kırıkkale Kırklareli Kırşehir Kilis Kocaeli Konya Kütahya Malatya Manisa Mardin Mersin Muğla Muş Nevşehir Niğde Ordu Osmaniye Rize Sakarya Samsun Siirt Sinop Sivas Şanlıurfa Şırnak Tekirdağ Tokat Trabzon Tunceli Uşak Van Yalova Yozgat Zonguldak";
 const BOL={"lisans": "Adalet;Aktüerya Bilimleri;Alman Dili ve Edebiyatı;Amerikan Kültürü ve Edebiyatı;Antrenörlük Eğitimi;Antropoloji;Arap Dili ve Edebiyatı;Arkeoloji;Arşivcilik;Bankacılık ve Finans;Basın ve Yayın;Beden Eğitimi Öğretmenliği;Beslenme ve Diyetetik;Bilgi ve Belge Yönetimi;Bilgisayar Mühendisliği;Bilgisayar ve Öğretim Teknolojileri Öğretmenliği;Biyoloji;Biyomedikal Mühendisliği;Coğrafya;Çalışma Ekonomisi ve Endüstri İlişkileri;Çevre Mühendisliği;Çocuk Gelişimi;Dil ve Konuşma Terapisi;Diş Hekimliği;Ebelik;Eczacılık;Ekonometri;Elektronik ve Haberleşme Mühendisliği;Endüstri Mühendisliği;Endüstriyel Tasarım;Enerji Sistemleri Mühendisliği;Ergoterapi;Felsefe;Fen Bilgisi Öğretmenliği;Fizik;Fizyoterapi ve Rehabilitasyon;Fransız Dili ve Edebiyatı;Gastronomi ve Mutfak Sanatları;Gazetecilik;Gıda Mühendisliği;Grafik Tasarımı;Gümrük İşletme;Halkla İlişkiler ve Tanıtım;Harita Mühendisliği;Hemşirelik;Hukuk;İç Mimarlık;İktisat;İlahiyat;İlköğretim Matematik Öğretmenliği;İngiliz Dili ve Edebiyatı;İngilizce Öğretmenliği;İnsan Kaynakları Yönetimi;İnşaat Mühendisliği;İslami İlimler;İstatistik;İşletme;Jeofizik Mühendisliği;Jeoloji Mühendisliği;Kamu Yönetimi;Kimya;Kimya Mühendisliği;Kontrol ve Otomasyon Mühendisliği;Lojistik Yönetimi;Maden Mühendisliği;Makine Mühendisliği;Maliye;Matematik;Mekatronik Mühendisliği;Metalurji ve Malzeme Mühendisliği;Mimarlık;Moleküler Biyoloji ve Genetik;Muhasebe ve Finans Yönetimi;Mütercim-Tercümanlık;Odyoloji;Okul Öncesi Öğretmenliği;Orman Mühendisliği;Özel Eğitim Öğretmenliği;Peyzaj Mimarlığı;Psikoloji;Psikolojik Danışmanlık ve Rehberlik;Radyo, Televizyon ve Sinema;Sağlık Yönetimi;Sanat Tarihi;Sınıf Öğretmenliği;Siyaset Bilimi ve Kamu Yönetimi;Siyaset Bilimi ve Uluslararası İlişkiler;Sosyal Bilgiler Öğretmenliği;Sosyal Hizmet;Sosyoloji;Spor Yöneticiliği;Şehir ve Bölge Planlama;Tarım Ekonomisi;Tarih;Tekstil Mühendisliği;Tıp;Turizm İşletmeciliği;Turizm Rehberliği;Türk Dili ve Edebiyatı;Türkçe Öğretmenliği;Uluslararası İlişkiler;Uluslararası Ticaret;Veterinerlik;Yazılım Mühendisliği;Yönetim Bilişim Sistemleri;Ziraat Mühendisliği;Zootekni", "onlisans": "Adalet;Ağız ve Diş Sağlığı;Ameliyathane Hizmetleri;Anestezi;Aşçılık;Bankacılık ve Sigortacılık;Bilgisayar Programcılığı;Bilgisayar Teknolojisi;Bilişim Güvenliği Teknolojisi;Biyomedikal Cihaz Teknolojisi;Coğrafi Bilgi Sistemleri;Çevre Koruma ve Kontrol;Çocuk Gelişimi;Dış Ticaret;Diş Protez Teknolojisi;Diyaliz;Eczane Hizmetleri;Elektrik;Elektronik Teknolojisi;Elektronik Haberleşme Teknolojisi;Emlak Yönetimi;Engelli Bakımı;Fizyoterapi;Gıda Teknolojisi;Grafik Tasarımı;Halkla İlişkiler ve Tanıtım;Harita ve Kadastro;İklimlendirme ve Soğutma Teknolojisi;İlk ve Acil Yardım;İnşaat Teknolojisi;İş Sağlığı ve Güvenliği;İşletme Yönetimi;Kaynak Teknolojisi;Kimya Teknolojisi;Maliye;Makine;Mekatronik;Mimari Restorasyon;Mobilya ve Dekorasyon;Odyometri;Optisyenlik;Otomotiv Teknolojisi;Özel Güvenlik ve Koruma;Patoloji Laboratuvar Teknikleri;Pazarlama;Posta Hizmetleri;Radyo ve Televizyon Programcılığı;Radyoterapi;Sağlık Kurumları İşletmeciliği;Sivil Savunma ve İtfaiyecilik;Sosyal Güvenlik;Sosyal Hizmetler;Tapu ve Kadastro;Tarım;Tıbbi Dokümantasyon ve Sekreterlik;Tıbbi Görüntüleme Teknikleri;Tıbbi Laboratuvar Teknikleri;Turist Rehberliği;Turizm ve Otel İşletmeciliği;Uçak Teknolojisi;Ulaştırma ve Trafik Hizmetleri;Veteriner Laborant;Web Tasarımı ve Kodlama;Yaşlı Bakımı;Yerel Yönetimler", "lise": "Adalet;Ahşap Teknolojisi;Aile ve Tüketici Hizmetleri;Bilişim Teknolojileri;Biyomedikal Cihaz Teknolojileri;Büro Yönetimi;Çocuk Gelişimi ve Eğitimi;Denizcilik;Elektrik-Elektronik Teknolojisi;Endüstriyel Otomasyon;Gıda Teknolojisi;Grafik ve Fotoğraf;Güzellik ve Saç Bakımı;Harita, Tapu ve Kadastro;İnşaat Teknolojisi;Kimya Teknolojisi;Konaklama ve Seyahat;Makine ve Tasarım;Metal Teknolojisi;Moda Tasarım;Motorlu Araçlar;Muhasebe ve Finansman;Pazarlama ve Perakende;Raylı Sistemler;Sağlık Hizmetleri;Tarım;Tesisat Teknolojisi ve İklimlendirme;Uçak Bakım;Ulaştırma Hizmetleri;Yiyecek İçecek Hizmetleri"},KURUM="Adalet Bakanlığı;Aile ve Sosyal Hizmetler Bakanlığı;Çalışma ve Sosyal Güvenlik Bakanlığı;Çevre, Şehircilik ve İklim Değişikliği Bakanlığı;Dışişleri Bakanlığı;Enerji ve Tabii Kaynaklar Bakanlığı;Gençlik ve Spor Bakanlığı;Hazine ve Maliye Bakanlığı;İçişleri Bakanlığı;Kültür ve Turizm Bakanlığı;Millî Eğitim Bakanlığı;Millî Savunma Bakanlığı;Sağlık Bakanlığı;Sanayi ve Teknoloji Bakanlığı;Tarım ve Orman Bakanlığı;Ticaret Bakanlığı;Ulaştırma ve Altyapı Bakanlığı;Adli Tıp Kurumu;AFAD;Anayasa Mahkemesi;Cumhurbaşkanlığı;Danıştay;Diyanet İşleri Başkanlığı;DSİ;Emniyet Genel Müdürlüğü;Gelir İdaresi Başkanlığı;Göç İdaresi Başkanlığı;İŞKUR;Jandarma Genel Komutanlığı;Karayolları Genel Müdürlüğü;Meteoroloji Genel Müdürlüğü;Nüfus ve Vatandaşlık İşleri;Orman Genel Müdürlüğü;PTT;Sayıştay;Siber Güvenlik Başkanlığı;Sosyal Güvenlik Kurumu;Tapu ve Kadastro Genel Müdürlüğü;TBMM;TCDD;TÜBİTAK;TÜİK;Yargıtay;Yükseköğretim Kurulu;Üniversiteler;Belediyeler;Valilik ve Kaymakamlıklar".split(";");
 const kutuHtml=(ad,l)=>l.map(t=>{const [v,y]=Array.isArray(t)?t:[t,t];return`<label class="chk"><input type="checkbox" name="${ad}" value="${v}"><span>${y}</span></label>`}).join("");
 const kutu=(id,ad,l)=>$(id).innerHTML=kutuHtml(ad,l);
@@ -384,12 +275,12 @@ const kutu=(id,ad,l)=>$(id).innerHTML=kutuHtml(ad,l);
 $("ehl").innerHTML=EHLG.map(([g,l])=>`<div class="eg"><b>${g}</b>${kutuHtml("e",l)}</div>`).join("");
 kutu("src","s",[["SRC1 belgesi","SRC1 (uluslararası yolcu)"],["SRC2 belgesi","SRC2 (yurt içi yolcu)"],["SRC3 belgesi","SRC3 (uluslararası eşya)"],["SRC4 belgesi","SRC4 (yurt içi eşya)"],["SRC5 belgesi","SRC5 (tehlikeli madde)"],["Psikoteknik belgesi","Psikoteknik"]]);
 $("kvf").innerHTML=$("kvm").innerHTML;
-$("sil").onclick=()=>{if(!confirm("Aday bilgilerin, kaydettiğin ilanlar ve başvuru işaretlerin bu cihazdan silinecek. Bu geri alınamaz. Devam edilsin mi?"))return;for(const k of ["adaylar","sec","fav","gorulen"])localStorage.removeItem(k);location.reload()};kutu("sert","s",["Silahlı güvenlik kimliği","Aşçılık diploması veya belgesi","Bilgisayar işletmenliği","İlk yardım","Forklift operatörlüğü"]);
+$("sil").onclick=()=>{if(!confirm("Aday bilgilerin, kaydettiğin ilanlar ve başvuru işaretlerin bu cihazdan silinecek. Bu geri alınamaz. Devam edilsin mi?"))return;for(const k of ["adaylar","sec","fav","gorulen"])localStorage.removeItem(k);const yenile=()=>location.reload();if(BLD)BLD.kapat().catch(()=>{}).finally(yenile);else yenile()};kutu("sert","s",["Silahlı güvenlik kimliği","Aşçılık diploması veya belgesi","Bilgisayar işletmenliği","İlk yardım","Forklift operatörlüğü"]);
 kutu("tt","t",["Memur","Sözleşmeli","İşçi"]);kutu("ilk","il",IL.split(" "));kutu("kk","k",KURUM);
 const ac=()=>{$("ilk").hidden=!$("ilv").checked;$("kk").hidden=!$("kv").checked};$("ilv").onchange=$("kv").onchange=ac;
 const secili=n=>[...document.querySelectorAll(`#f [name=${n}]:checked`)].map(x=>x.value);
 const doluluk=a=>Math.round([a.ad,a.b!=="Genel / diğer",a.p,a.dt||a.y,a.c,ehliyetler(a).length,a.yds,a.dy,a.il?.length].filter(Boolean).length/9*100);
-const ALAN=["ad","d","b","p","dt","ky","c","boy","kg","yds","dy","da","diger","lt"],sinif={lise:"Ortaöğretim",onlisans:"Önlisans",lisans:"Lisans"};
+const ALAN=["ad","d","b","p","dt","ky","c","boy","kg","yds","dy","da","diger","lt"];
 function bolumler(){
   const d=$("d").value,once=$("b").value;$("ltk").hidden=d!=="lise";$("alanp").hidden=d!=="lisans";$("pl").textContent="KPSS puanı ("+ANA[d]+")";
   const l=d!=="lise"||$("lt").value==="Meslek lisesi"?[...new Set([...BOL[d].split(";"),...VERI.ilanlar.flatMap(i=>i.pozisyonlar.filter(q=>q.d===d).flatMap(q=>q.b))])]:[];
@@ -456,6 +347,31 @@ if(NATIVE)eklenti("App")?.addListener("backButton",()=>{
   if(gezdi)history.back();else location.hash="ana";
 });
 // Durum cubugu simgeleri sayfanin temasina uysun: acik temada koyu, koyu temada acik simge
+// Yeni ilan bildirimi (yalniz Android, varsayilan kapali): telefon gunde bir kez arka planda ilan dosyasina bakar
+// (BildirimIsi.java; eslestirme eslestir.js ile ayni). Arka plan isi bu sayfanin deposunu okuyamaz: adaylar ve gorulen ilanlar ona ayrica yazilir.
+const BLD=NATIVE?eklenti("Bildirim"):null;
+const bldVeri=()=>({adaylar:JSON.stringify(adaylar),gorulen:JSON.stringify(gorulen),veriUrl:https(CONFIG.veriUrl)});
+window.bldEsitle=()=>BLD?.kaydet(bldVeri()).catch(()=>{});
+function bldGoster(d,not){
+  $("bld").hidden=!d.destek;$("bla").checked=!!d.acik;
+  const t=not||(d.acik&&!d.izin?"Bildirimler telefon ayarlarından kapalı. Ayarlar > Uygulamalar > KPSS İlan Bul > Bildirimler bölümünden açabilirsin.":d.acik&&!adaylar.length?"Bildirim için önce bir aday ekle.":"");
+  $("blu").textContent=t;$("blu").hidden=!t;
+}
+if(BLD){
+  BLD.durum().then(d=>{bldGoster(d);if(d.acik)bldEsitle()}).catch(()=>{});
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)bldEsitle()});
+  $("bla").onchange=async()=>{
+    const k=$("bla");k.disabled=true;
+    try{
+      if(k.checked){
+        // Acildigi andaki ilanlar bildirilmez; yalniz bundan sonra gelen yeni ilanlar
+        const d=await BLD.ac({...bldVeri(),bildirilen:JSON.stringify(VERI.ilanlar.map(i=>i.id))});
+        bldGoster({destek:true,...d},d.acik?"":"Bildirim izni verilmedi. İstersen telefon ayarlarından uygulamanın bildirimlerine izin verip burayı yeniden açabilirsin.");
+      }else{await BLD.kapat();bldGoster({destek:true,acik:false})}
+    }catch(e){k.checked=!k.checked;$("blu").textContent="Bildirim ayarı değiştirilemedi.";$("blu").hidden=false}
+    k.disabled=false;
+  };
+}
 if(NATIVE){const koyu=matchMedia("(prefers-color-scheme: dark)"),cubuk=()=>eklenti("SystemBars")?.setStyle({style:koyu.matches?"DARK":"LIGHT"}).catch(()=>{});cubuk();koyu.addEventListener?.("change",cubuk)}
 document.addEventListener("click",e=>{const a=e.target.closest("a[download]");if(!a||!indir)return;e.preventDefault();indir.save({filename:"takvim.ics",data:decodeURIComponent(a.href.slice(a.href.indexOf(",")+1))}).catch(()=>a.textContent="Önizlemede indirilemedi")});
 $("rk").onclick=e=>{if($("rk").getAttribute("href")==="#profil"){e.preventDefault();$("pb").onclick()}};
@@ -470,25 +386,7 @@ $("f").onsubmit=ev=>{ev.preventDefault();
   if(duz>-1){adaylar[duz]={...adaylar[duz],...u};sec=duz}else sec=adaylar.push(u)-1;
   acikAday=sec;yaz();ilanlar();formKapat();liste();if(!$("sd").hidden)sayfa();
 };
-const gecerli=t=>/^\d{4}-\d\d-\d\d$/.test(t)&&!isNaN(Date.parse(t));
-const bugunStr=()=>new Date().toLocaleDateString("sv-SE");
-const ozetle=t=>{let h=0;for(const c of t)h=(h*31+c.charCodeAt(0))|0;return(h>>>0).toString(36)};
 let fark=null;
-function temizle(v){
-  if(!v||!Array.isArray(v.ilanlar))throw 0;
-  const gor=new Set(),ilanlar=[],ilm=new Map(IL.split(" ").map(t=>[kucuk(t),t]));
-  // Il adlarini resmi yazimina cevir: "ankara" -> "Ankara"
-  const ilNorm=a=>Array.isArray(a)?a.map(t=>ilm.get(kucuk(String(t)).trim())||String(t).trim()):a;
-  for(const x of v.ilanlar){
-    if(!x||typeof x!=="object")continue;
-    const poz=(Array.isArray(x.pozisyonlar)?x.pozisyonlar:[]).filter(Boolean).map(q=>({...q,ad:q.ad||"Pozisyon bilgisi eksik",d:q.d||"",p:+q.p||0,pt:/^P\d{1,3}$/.test(q.pt)?q.pt:"",b:Array.isArray(q.b)?q.b:[],il:ilNorm(q.il),yasMin:+q.yasMin||0,yasMax:+q.yasMax||0,kgFark:+q.kgFark||0,kgAlt:+q.kgAlt||0}));
-    const eksik=[!x.baslik&&!poz.length&&"başlık",!x.kurum&&"kurum",!gecerli(x.son)&&"son tarih",!/^https:\/\//.test(x.link)&&"kaynak"].filter(Boolean);
-    const anahtar=ozetle([x.kurum,x.baslik,x.son,x.il,...poz.map(q=>q.ad+(q.il||""))].join("|").toLocaleLowerCase("tr"));
-    if(gor.has(anahtar))continue;gor.add(anahtar);
-    ilanlar.push({...x,id:x.id||ozetle([x.kurum,x.link,...poz.map(q=>q.ad)].join("|")),kurum:x.kurum||x.baslik||"Kurum belirtilmemiş",tur:x.tur||"Memur",son:gecerli(x.son)?x.son:"9999-12-31",link:eksik.includes("kaynak")?"":x.link,yasMax:+x.yasMax||99,il:ilNorm(x.il),pozisyonlar:poz.length?poz:[{ad:"Pozisyon bilgisi eksik",d:"",p:0,b:[]}],islenmedi:!!x.islenmedi||!poz.length,eksik,source_type:x.source_type||"elle",last_seen:bugunStr()});
-  }
-  return{...v,reklamlar:v.reklamlar||[],osym_takvimi:(v.osym_takvimi||[]).filter(x=>x&&x.ad&&gecerli(x.sinav_tarihi)),ilanlar,haberler:(v.haberler||[]).filter(h=>h&&h.baslik).map(h=>({...h,detay:h.detay||""}))};
-}
 function yeniVeri(v){
   const yeni=temizle(kkHam(v)),eski=oku("onbellek");
   if(eski){
@@ -514,7 +412,7 @@ $("geri").onclick=()=>gezdi?history.back():location.hash="ana";
 // Kariyer Kapisi'na yalnizca ilan numarasi gider, aday bilgisi gitmez. Sonuc yalnizca bu telefonda saklanir.
 let kkDetay=oku("kkDetay")||{},kkCalisiyor=false;
 const kkYaz=()=>{try{localStorage.setItem("kkDetay",JSON.stringify(kkDetay))}catch(e){}};
-const kkHam=v=>Array.isArray(v?.ilanlar)?{...v,ilanlar:v.ilanlar.map(i=>i?.detayEksik&&kkDetay[i.guid]?.ilan||i)}:v;
+const kkHam=v=>kkUygula(v,kkDetay);
 async function kkServis(yol,guid){
   const r=await eklenti("CapacitorHttp").request({url:KK.API+yol,method:"POST",headers:{"Content-Type":"application/json"},data:{ilanGuid:guid},connectTimeout:15000,readTimeout:20000});
   if(r.status===204||r.status===404)return null; // ilan kaldirilmis
@@ -522,7 +420,7 @@ async function kkServis(yol,guid){
   return typeof r.data==="string"?(r.data.trim()?JSON.parse(r.data):null):r.data;
 }
 function kkYerlestir(){
-  VERI={...VERI,ilanlar:VERI.ilanlar.map(i=>{const k=i.detayEksik&&kkDetay[i.guid]?.ilan;if(!k)return i;const y=temizle({ilanlar:[k]}).ilanlar[0];return i.arsiv?{...y,arsiv:1}:y})};
+  VERI={...VERI,ilanlar:kkYerine(VERI.ilanlar,kkDetay)};
   const o=oku("onbellek");try{localStorage.setItem("onbellek",JSON.stringify({veri:VERI,zaman:o?.zaman||Date.now()}))}catch(e){}
   kur();
 }
@@ -530,20 +428,13 @@ async function kkTamamla(){
   if(!NATIVE||!window.KK||kkCalisiyor)return;
   kkCalisiyor=true;let yeni=0;
   try{
-    const bugun=new Date().toLocaleDateString("sv-SE",{timeZone:"Europe/Istanbul"}),eski=new Date(Date.now()-3*864e5).toLocaleDateString("sv-SE",{timeZone:"Europe/Istanbul"});
-    // Listede olmayan ya da sitede tamamlanmis ilanlarin kaydi silinir
-    const gerek=new Set(VERI.ilanlar.filter(i=>i.detayEksik&&i.guid).map(i=>i.guid));
-    for(const g of Object.keys(kkDetay))if(!gerek.has(g))delete kkDetay[g];
-    kkYaz();
-    // Her ilan bir kez sorulur; son tarih uzatilabildigi icin 3 gunde bir yenilenir. Kaldirilmis gorunen ilan ertesi gun yeniden sorulur
-    const sor=VERI.ilanlar.filter(i=>{if(!i.detayEksik||!i.guid||i.arsiv)return false;const k=kkDetay[i.guid];return !k||(k.yok?k.yok!==bugun:k.gun<=eski)});
-    for(const i of sor){
-      const d=await kkServis(KK.YOL.ilan,i.guid);
-      if(d&&d.bitTarih){
-        const alt=await kkServis(KK.YOL.kadro,i.guid);
-        kkDetay[i.guid]={gun:bugun,ilan:KK.ilanYap({guid:i.guid,link:i.link,baslik:i.kurum+" - "+(i.baslik||""),kategori:i.tur},d,Array.isArray(alt)?alt:[],bugun)};
-        yeni++;if(yeni%10===0)kkYerlestir();
-      }else kkDetay[i.guid]={yok:bugun};
+    const bugun=trGun(Date.now()),eski=trGun(Date.now()-3*864e5);
+    // Listede olmayan ya da sitede tamamlanmis ilanlarin kaydi silinir (kurallar eslestir.js'te, arka plan isiyle ortak)
+    kkTemizle(kkDetay,VERI.ilanlar);kkYaz();
+    for(const i of kkSor(VERI.ilanlar,kkDetay,bugun,eski)){
+      const d=await kkServis(KK.YOL.ilan,i.guid),alt=d&&d.bitTarih?await kkServis(KK.YOL.kadro,i.guid):null;
+      kkDetay[i.guid]=kkKayit(i,d,alt,bugun);
+      if(kkDetay[i.guid].ilan){yeni++;if(yeni%10===0)kkYerlestir()}
       kkYaz();
       await new Promise(r=>setTimeout(r,300));
     }

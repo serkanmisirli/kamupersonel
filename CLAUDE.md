@@ -11,6 +11,8 @@
 - `araclar/ilan-ekle.html`: veri.json düzenleme formu (uygulamaya girmez)
 - `android/`: Capacitor 9 Android projesi (paket adı `com.kpssilanbul.app`). `www` değişince önce `npm run sync` çalıştır, sonra derle.
 - `android/app/src/main/java/com/kpssilanbul/app/TakvimPlugin.java`: "Takvime Ekle" için Android takvimini açan küçük eklenti
+- `www/eslestir.js`: eşleştirme kuralları (uyar, otomatik okuma durumu, veri temizleme, Kariyer Kapısı tamamlama kayıtları). Hem `index.html` hem arka plan bildirim işi kullanır. Sayfaya (document, localStorage) dokunan kod buraya girmez.
+- `android/.../BildirimPlugin.java` (bildirim anahtarı, izin, adayların arka plana kopyası) ve `BildirimIsi.java` (WorkManager arka plan işi). Aşağıda "Bildirim kuralları".
 - Üst çubuk: başlık `position:sticky` ve `env(safe-area-inset-top)` kadar iç boşlukla en üstte durur. Durum çubuğu simge rengi telefonun temasına göre Capacitor `SystemBars.setStyle` ile ayarlanır ("DARK" = açık renk simge, koyu tema için).
 - `index.html` içindeki `let VERI=` satırı, internet yokken ilk açılışta kullanılan yedek kopyadır. Robot bu satıra dokunmaz (yalnızca elle girilen içerik ve ÖSYM takvimi); elle yapılan büyük değişikliklerden sonra eşitlenmeli.
 - `robot/ilan-robotu.mjs`: ilan robotu (aşağıda). `.github/workflows/robot.yml` onu günde iki kez çalıştırır.
@@ -34,7 +36,7 @@
 - Bir ilanın şartlarını işlemek için: `araclar/ilan-ekle.html` > "Yayındaki veri.json'u getir" > Düzenle > şartları gir > "Şartlar henüz işlenmedi" işaretini kaldır > indir > GitHub'da `www` içine yükle. Her zaman yayındaki en yeni dosyayla başla; eski dosya yüklenirse robotun son eklediği ilanlar bir sonraki çalışmaya kadar kaybolur.
 - Kariyer Kapısı biçimi değişirse robot hata verir ve dosyaya dokunmaz; GitHub e-postayla haber verir.
 - DİKKAT: GitHub sunucularından `api.kariyerkapisi.gov.tr`'ye bağlanılamıyor (adres çözülüyor, bağlantı zaman aşımı; yurt dışı engeli). RSS açılıyor. Bu yüzden GitHub'daki robot yeni ilanı yalnızca RSS bilgisiyle ekler (`detayEksik:true`, son tarih yok) ve uyarı yazar.
-- Android uygulaması `detayEksik` ilanların son tarih ve kadrolarını telefondan, doğrudan Kariyer Kapısı servisinden tamamlar (Capacitor'un yerel `CapacitorHttp` eklentisi; tarayıcıdaki CORS engeline takılmaz). Yalnızca ilan numarası gönderilir. Sonuç telefonda `kkDetay` anahtarında saklanır; her ilan bir kez sorulur, 3 günde bir yenilenir, listeden düşen ilanın kaydı silinir. Sitede (tarayıcıda) bu ilanlar eksik kalır.
+- Android uygulaması `detayEksik` ilanların son tarih ve kadrolarını telefondan, doğrudan Kariyer Kapısı servisinden tamamlar (Capacitor'un yerel `CapacitorHttp` eklentisi; tarayıcıdaki CORS engeline takılmaz). Yalnızca ilan numarası gönderilir. Sonuç telefonda `kkDetay` anahtarında saklanır; her ilan bir kez sorulur, 3 günde bir yenilenir, listeden düşen ilanın kaydı silinir. Tamamlanan ilan `kkTamam:1` işareti taşır (kayıt bu sayede silinmez; site ilanı kendisi tamamlarsa işaret kalkar ve kayıt silinir). Kurallar `eslestir.js`'te (`kkUygula`, `kkSor`, `kkKayit`, `kkYerine`). Sitede (tarayıcıda) bu ilanlar eksik kalır.
 - Site için de tamamlamak istenirse: Türkiye'deki bir bilgisayardan önce `git pull`, sonra `node robot/ilan-robotu.mjs`, sonra `www/veri.json` gönder.
 - Sonra eklenebilecek kaynaklar: memurlar.net haberleri (yalnızca başlık + link; içerik telifli), İŞKUR kamu işçi ilanları (form ile listeleniyor, zor).
 - Herkese açık depolarda zamanlanmış akışlar 60 gün hiç değişiklik olmazsa durur; robot her gün kayıt yaptığı için normalde durmaz. Durursa Actions sekmesinden yeniden açılır.
@@ -61,7 +63,7 @@ gradlew.bat assembleDebug
 3. ✅ Geri tuşu: önce açık menü/paneli kapatır, sonra sayfa geçmişinde geri gider, ana sayfada uygulamadan çıkar.
 4. ✅ Dış linkler sistem tarayıcısında açılıyor (Capacitor bunu kendisi yapıyor).
 5. ✅ Takvime Ekle: Android `ACTION_INSERT` (takvim izni istemez).
-6. Bildirim (aşağıda).
+6. ✅ Bildirim (aşağıda).
 7. Play Billing: ürün kimlikleri `config.js` ile aynı; satın almayı onayla ve tüket. Hazır olunca `config.js` içinde `destekAcik:true`.
 8. Yayın için imzalı AAB: imza anahtarını (keystore) güvenli yerde sakla; kaybolursa güncelleme yapılamaz.
 9. ✅ İlan robotu (Kariyer Kapısı), yukarıda.
@@ -92,12 +94,17 @@ gradlew.bat assembleDebug
 - Günde en fazla 1 özet bildirim: “Sana uyan 2 yeni ilan var”. Uyan yoksa bildirim yok.
 - Aynı ilan için tekrar bildirme. 22.00-09.00 arası gönderme.
 - WorkManager zamanı kesin değildir; saat sözü verme.
-- DİKKAT: arka plan işi WebView `localStorage`’ını okuyamaz. Profil ve görülen ilanlar yerel depoya (ör. Capacitor Preferences veya seçilen arka plan eklentisinin deposu) taşınmalı; `uyar()` eşleştirme kuralları arka planda da aynı çalışmalı.
+- Arka plan işi WebView `localStorage`’ını okuyamaz. Bildirim açıkken uygulama adayları, görülen ilanları ve `veriUrl`'yi `BildirimPlugin.kaydet` ile "bildirim" tercih dosyasına yazar (aday kaydedilince ve uygulama arka plana geçince). Bildirim kapatılınca ya da "verilerimi sil" denince bu kopya ve `arka-kk.json` silinir.
+- Nasıl çalışır: `BildirimIsi` 6 saatte bir uyanır (internet varken). Günde bir kez ve 09.00-22.00 arasında: veri.json'u indirir, eksik ilanları Kariyer Kapısı'ndan tamamlar (bir seferde en fazla 20, yalnız ilan numarası gider, kayıtlar `arka-kk.json`), `kariyerkapisi.js` + `eslestir.js`'i telefonun JavaScript motorunda (`androidx.javascriptengine`) çalıştırıp adayları eşleştirir. Uygulamayla birebir aynı kurallar.
+- "Uyan" = kesin uyan ya da otomatik okumaya göre "uygun görünüyor" (kontrol et sayılmaz); açık ilan, herhangi bir adaya. Anahtar açıldığı andaki ilanlar bildirilmez; yalnız sonradan gelenler. Uygulamada açılmış ilan da bildirilmez.
+- JavaScript motoru olmayan telefonda (çok eski WebView) anahtar hiç görünmez.
+- `eslestir.js` ve `kariyerkapisi.js` içinde `toLocaleLowerCase/UpperCase`, `toLocaleDateString`, `Intl` kullanma: arka plan motorunda dil desteğine güvenilmez. Bunun yerine `kucuk`/`kc`/`bh`, `bugunStr`, `trGun`. Arka plan motoru katı kipte çalışır (tanımsız değişkene atama hata verir).
+- Emülatörde deneme: uygulamanın WebView'ine devtools ile bağlan, `Capacitor.Plugins.Bildirim.kapat()` sonra `ac({adaylar:JSON.stringify(adaylar), gorulen:"[]", veriUrl:"<https adresi>", bildirilen:"[]"})`; iş hemen çalışır. Eksik ilanlı eski bir veri.json için GitHub'daki eski commit'in `raw.githubusercontent.com` adresi kullanılabilir. Sonra `adb logcat -s KPSS WM-WorkerWrapper`, `adb shell dumpsys notification`.
 
 ## İzinler
-- Uygulama: şu an yalnızca INTERNET; bildirim gelince POST_NOTIFICATIONS, destek açılırsa BILLING.
+- Uygulama: INTERNET ve POST_NOTIFICATIONS (bildirim anahtarı açılınca istenir); destek açılırsa BILLING.
 - `android:allowBackup="false"`: profil Google bulut yedeğine alınmaz.
-- WorkManager kendi teknik izinlerini ekleyebilir (ör. WAKE_LOCK, RECEIVE_BOOT_COMPLETED).
+- WorkManager kendi teknik izinlerini ekler: WAKE_LOCK, ACCESS_NETWORK_STATE, RECEIVE_BOOT_COMPLETED. Kullanılmayan FOREGROUND_SERVICE izni ve ön plan hizmeti manifestte `tools:node="remove"` ile çıkarıldı.
 - Konum, rehber, dosya, AD_ID olmayacak.
 
 ## Yayın öncesi kontrol

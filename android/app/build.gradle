@@ -36,6 +36,9 @@ dependencies {
     implementation "androidx.coordinatorlayout:coordinatorlayout:$androidxCoordinatorLayoutVersion"
     implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
     implementation project(':capacitor-android')
+    // Yeni ilan bildirimi: gunluk arka plan isi ve eslestirme kodunu (eslestir.js) calistiran JavaScript motoru
+    implementation "androidx.work:work-runtime:2.12.0"
+    implementation "androidx.javascriptengine:javascriptengine:1.1.1"
     testImplementation "junit:junit:$junitVersion"
     androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
     androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"

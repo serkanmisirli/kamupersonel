@@ -7,6 +7,9 @@
   const API = "https://api.kariyerkapisi.gov.tr/api/";
   const YOL = { ilan: "ilan/GetIlanPreviewPublic", kadro: "altilan/GetAltIlanInfoByIlanIdPublic" };
 
+  // Türkçe büyük/küçük harf (I/ı, İ/i). Intl'e bağlı değil: telefonun arka plan JavaScript motorunda da aynı sonucu verir
+  const kc = t => String(t).replace(/İ/g, "i").replace(/I/g, "ı").toLowerCase();
+  const bh = t => String(t).replace(/i/g, "İ").replace(/ı/g, "I").toUpperCase();
   const trTarih = t => String(t).slice(0, 10).split("-").reverse().join(".");
   const trSaat = t => (String(t).slice(11, 16) || "").replace(":", ".");
 
@@ -33,10 +36,10 @@
       parantez += (k.match(/\(/g) || []).length - (k.match(/\)/g) || []).length;
       const sade = k.replace(/[()\-,.;:/"']/g, "");
       if (ac || KISA.has(sade) || KISA.has(k) || /\d/.test(k) || /^[IVX]+$/.test(sade)) return k;
-      const kucuk = k.toLocaleLowerCase("tr");
+      const kucuk = kc(k);
       if (["ve", "ile", "veya", "için"].includes(kucuk)) return kucuk;
-      return kucuk.replace(/^([("'\-]*)(\p{L})/u, (_, a, h) => a + h.toLocaleUpperCase("tr"))
-        .replace(/([-/])(\p{L})/gu, (_, a, h) => a + h.toLocaleUpperCase("tr")); // "Bakanlığı-Hazine"
+      return kucuk.replace(/^([("'\-]*)(\p{L})/u, (_, a, h) => a + bh(h))
+        .replace(/([-/])(\p{L})/gu, (_, a, h) => a + bh(h)); // "Bakanlığı-Hazine"
     }).join(" ");
   }
 
@@ -46,13 +49,13 @@
     for (const k of liste || []) for (const p of String(k.il || "").split(",")) {
       const il = p.split("/")[0].trim();
       if (!il || /TÜRKİYE GENELİ|TÜM TÜRKİYE|GENEL MÜDÜRLÜK|YURT ?DIŞI/i.test(il)) continue;
-      s.add(/BAKANLIK MERKEZ/i.test(il) ? "Ankara" : duzgun(il.toLocaleUpperCase("tr")));
+      s.add(/BAKANLIK MERKEZ/i.test(il) ? "Ankara" : duzgun(bh(il)));
     }
     return [...s];
   }
 
   function tur(kategori, baslik) {
-    const b = String(baslik).toLocaleUpperCase("tr"), k = String(kategori).toLocaleLowerCase("tr");
+    const b = bh(baslik), k = kc(kategori);
     if (b.includes("SÖZLEŞMELİ")) return "Sözleşmeli";
     if (/İŞÇİ|İŞCİ/.test(b)) return "İşçi";
     const ilk = k.split(",")[0];
@@ -97,8 +100,8 @@
     ].filter(Boolean);
     // Başlık kurum adıyla başlıyorsa tekrar etmesin: "Devlet Tiyatroları Genel Müdürlüğü 4/B ..." -> "4/B ..."
     const kurum = duzgun(kurumHam), tam = duzgun(basHam);
-    const kirp = tam.toLocaleLowerCase("tr").startsWith(kurum.toLocaleLowerCase("tr")) ? tam.slice(kurum.length).replace(/^[\s\-–:,]+/, "") : "";
-    const baslik = kirp.length > 5 ? kirp.replace(/^\p{Ll}/u, h => h.toLocaleUpperCase("tr")) : tam;
+    const kirp = kc(tam).startsWith(kc(kurum)) ? tam.slice(kurum.length).replace(/^[\s\-–:,]+/, "") : "";
+    const baslik = kirp.length > 5 ? kirp.replace(/^\p{Ll}/u, h => bh(h)) : tam;
     const ilan = {
       id: "kk-" + rss.guid.slice(0, 8),
       kurum,
@@ -126,7 +129,7 @@
   // ---- Otomatik şart okuma ----
   // Kadronun resmi şart metninden öğrenim, KPSS, yaş, cinsiyet, ehliyet, belge ve bölüm şartını okur.
   // Emin olunamayan şart boş bırakılır; uygulama yalnızca açıkça okunan şarta göre ilanı eler.
-  const kucuk = t => String(t || "").toLocaleLowerCase("tr");
+  const kucuk = t => kc(t || "");
   const SAYI = { on: 10, yirmi: 20, otuz: 30, kırk: 40, elli: 50, altmış: 60, yetmiş: 70, seksen: 80, doksan: 90, yüz: 100 };
   const BIRLER = { bir: 1, iki: 2, üç: 3, dört: 4, beş: 5, altı: 6, yedi: 7, sekiz: 8, dokuz: 9 };
   const SAYI_RE = "(\\d{2,3}(?:[.,]\\d{1,3})?|(?:elli|altmış|yetmiş|seksen|doksan|yüz)(?:\\s+(?:bir|iki|üç|dört|beş|altı|yedi|sekiz|dokuz)(?![a-zçğıöşü]))?)";
